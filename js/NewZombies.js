@@ -576,7 +576,7 @@ c.num=Math.random()*100||c.Privatenum;
 		  if(!(c.canWalk(c,c.id)&&c.beAttacked)){return}
 			  PlayAudio("groan"+Math.floor(Math.random()*5+1));
 		  let N=Math.random()*100;
-		  let SummonZList=["oCoffeeBeanZombie","oNutZombie","oMelonPultZombie"];
+		  let SummonZList=["oCoffeeBeanZombie","oNutZombie","oMelonPultZombie","oSpikeweedZombie"];
 			  CustomZombie(window[SummonZList[Math.floor(Math.random()*SummonZList.length)]],Math.floor(Math.random()*oS.R+1),c.PZ?Math.floor(Math.random()*4+5):Math.floor(Math.random()*4+1),!c.PZ);
 			  oSym.addTask(c.SetNutTime,arguments.callee,[c]);
 	  },[c]);
@@ -1879,6 +1879,83 @@ oCoffeeBeanZombie = InheritO(oTallNutZombie, {
 	ZPlant:true,
     Produce: '韧性：<font color="#FF0000">400</font><br>精英形态：无</p>由精英高坚果僵尸召唤，给周围僵尸回血'
   }),
+oSpikeweedZombie = InheritO(oTallNutZombie, {
+    EName: "oSpikeweedZombie",
+    CName: "僵尸地刺",
+    SunNum: 75,
+    HP:300,
+	Altitude:0,
+	OrnHP:0,
+    OrnLeft1:30,
+    Boom: function() {},
+    StandGif: 11,
+    OrnTop: 80,
+    OrnLeft: 80,
+	jinyinnum:100,
+    Lvl: 2,
+	PicArr: (function() {
+      var a = "images/Zombies/Zombie/";
+      return ["images/Card/Zombies/Zombie.png", a + "0.gif", a + "ZombieLostHead.gif", a + "ZombieLostHeadAttack.gif", a + "ZombieLostHead.gif", a + "ZombieLostHeadAttack.gif", a + "ZombieHead.gif" + $Random, a + "ZombieDie.gif" + $Random, a + "BoomDie.gif" + $Random, a + "ZombieLostHead.gif", a + "ZombieLostHeadAttack.gif", a + "1.gif", "images/Plants/Spikeweed/Spikeweed.gif", "images/Plants/WallNut/Wallnut_cracked1.gif", "images/Plants/WallNut/Wallnut_cracked2.gif", "images/Plants/WallNut/BoomWallNutRoll.gif"]
+    })(),
+	checkHP:function(){},
+	PrivateAct:oWallNutZombie.prototype.PrivateAct,
+	GoingDie:function(a){
+		this.DisappearDie();
+	},
+	getr:function(){},
+	getSlow:function(){},
+	getFreeze:function(){},
+	PrivateDie:function(){		
+		if(this.PZ){
+		delete oGd.$Crater[this.SetR+"_"+this.SetC];
+		}
+	},
+	ExplosionDie:function(a){
+		this.DisappearDie();
+	},
+	ChkActs:function(a){
+		a.PrivateAct(a);
+		return 1
+	},
+	ChkActs1:function(a){
+		a.PrivateAct(a);
+		return 1
+	},
+	bedevil:function(a){
+		delete oGd.$Crater[a.SetR+"_"+a.SetC];
+		CZombies.prototype.bedevil(a);
+	},
+	tasktime:140,
+	Attack:20,
+	ChangeR:function(){},
+	WalkToLadder:function(){},
+    jinyinAct: function(a){
+		SetHidden(a.EleBody);
+		a.SetR=a.R;
+		a.SetC=GetC(a.ZX);
+		oSym.addTask(1,function(a){
+		$Z[a.id]&&a.PZ&&(oGd.$Crater[a.SetR+"_"+a.SetC]=1);
+		},[a]);
+		a.getHit(a,0);
+		oSym.addTask(a.tasktime,function(a){
+				if(!$Z[a.id])return;
+				PlayAudio("coffee");
+			for (i=1;i<=2;i++){
+				var P=oGd.$[a.SetR+"_"+a.SetC+"_"+i];
+				a.PZ&&P&&(P.getHurt(P,3,a.Attack));
+			}
+			let Z=oZ[a.PZ?"getArHZ":"getArZ"](a.ZX-20,a.ZX+20,a.SetR);
+			let Zl=Z.length;
+			while (Zl--){
+				Z[Zl].Altitude==1&&Z[Zl].getHit2(Z[Zl],a.Attack)
+			}
+			oSym.addTask(a.tasktime,arguments.callee,[a])
+		},[a])
+	},
+	BreakPoint:1,
+	ZPlant:true,
+    Produce: '韧性：<font color="#FF0000">300</font><br>精英形态：无</p>由精英高坚果僵尸召唤，不可被平射类子弹攻击'
+  }),
 oMelonPultZombie = InheritO(oTallNutZombie, {//这里只能继承高坚果僵尸，不然会报错
     EName: "oMelonPultZombie",
     CName: "僵尸西瓜投手",
@@ -1972,7 +2049,7 @@ oSym.addTask(100,(_)=>{
       var x = a.ZX + (a.WalkDirection?-100:100);//起点
       var y = a.pixelTop + 100;
       var RelativePos = [X,Y];//落点
-      var i= x-RelativePos[0] -10-($Z[P.id]?(!P.isAttacking * (P.WalkDirection?-P.Speed:P.Speed) * 10 * 1):0);//间隔距离
+      var i= x-RelativePos[0] -10-($Z[P.id]?(!P.isAttacking * (!P.WalkDirection?-P.Speed:P.Speed) * 14 * 1):0);//间隔距离
       var s = Math.abs(i);
       var x2 = i>0?x-s:x+s;
       var gravity = 0.2;
@@ -1995,7 +2072,7 @@ if($P[P.id]){
 P.getPea(a, 3, a.ballAttack*a.level);
 a.Spread(P,a)
 }else if($Z[P.id]){
-let z=oZ[P.PZ? "getZ0":"getHZ1"](x,P.R);
+let z=oZ[P.PZ?"getZ0":"getHZ1"](x,P.R);
 z&&(z.Altitude==1||z.EName=="oSnorkelZombie")&&z.getHit1(z,a.ballAttack*a.level);
 a.Spread(P,a)
 }
