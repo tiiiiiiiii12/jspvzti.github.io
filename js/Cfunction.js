@@ -184,7 +184,7 @@ oS = {
 		EDNewFlagMeter = $("dFlagMeter").cloneNode(true);
 		ESSunNum = $("sSunNum");
 		this.AudioArr = [];
-		this.MustAllReady = true;
+		this.MustAllReady = false;
 		this.LoadAccess = null;
 		this.InitLawnMower = null;
 		this.StartGame = null;
@@ -371,7 +371,7 @@ oS = {
 		$("imgFlagMeterFull").style.clip = "rect(0,auto,21px," + (b + 11) + "px)";
 		if (c.AccessNum == c.PicNum) {
 			oS.Lvl == 0 && PlayAudio("groan2");
-			if (!c.MustAllReady) {
+			if (c.MustAllReady) {
 				$("sFlagMeterTitleF").innerHTML = '<span style="cursor:pointer;font-family:Yahei Mono;color:#fff">图片载入完毕！(<span id="ADTimer" style="cursor:pointer;color:#005"></span>)</span>';
 				c.LoadReady(c)
 			}
