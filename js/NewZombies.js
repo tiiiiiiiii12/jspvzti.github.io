@@ -1886,10 +1886,10 @@ oSpikeweedZombie = InheritO(oTallNutZombie, {
     HP:300,
 	Altitude:0,
 	OrnHP:0,
-    OrnLeft1:30,
+    OrnLeft1:-10,
     Boom: function() {},
     StandGif: 11,
-    OrnTop: 80,
+    OrnTop: 120,
     OrnLeft: 80,
 	jinyinnum:100,
     Lvl: 2,
@@ -1925,7 +1925,6 @@ oSpikeweedZombie = InheritO(oTallNutZombie, {
 		delete oGd.$Crater[a.SetR+"_"+a.SetC];
 		CZombies.prototype.bedevil(a);
 	},
-	tasktime:140,
 	Attack:20,
 	ChangeR:function(){},
 	WalkToLadder:function(){},
@@ -2014,7 +2013,7 @@ Spread:function(P,a){
 		L&&(Att=Math.max(Math.min(80/L,26),10));
 		while(ZL--){
 			let z=SpreadZ[ZL];
-			z&&(z.Altitude==1||z.EName=="oSnorkelZombie")&&(z.id!=P.id)&&z.getHit1(z,Att);
+			z&&(z.Altitude<2)&&(z.id!=P.id)&&z.getHit1(z,Att);
 		};
 		for (l=1;l<=3;l++){
         let m = oGd.$[i + "_" + GetC(P.AttackedLX+20) + "_" + l];
@@ -2049,7 +2048,7 @@ oSym.addTask(100,(_)=>{
       var x = a.ZX + (a.WalkDirection?-100:100);//起点
       var y = a.pixelTop + 100;
       var RelativePos = [X,Y];//落点
-      var i= x-RelativePos[0]-($Z[P.id]?(!P.isAttacking * (!P.WalkDirection?-P.Speed:P.Speed) * 13 * 1):0);//间隔距离
+      var i= x-RelativePos[0]-($Z[P.id]?(!P.isAttacking * (!P.WalkDirection?-P.Speed:P.Speed) * 14 * 1):0);//间隔距离
       var s = Math.abs(i);
       var x2 = i>0?x-s:x+s;
       var gravity = 0.2;
@@ -2073,7 +2072,7 @@ P.getPea(a, 3, a.ballAttack*a.level);
 a.Spread(P,a)
 }else if($Z[P.id]){
 let z=oZ[P.PZ?"getZ0":"getHZ1"](x,P.R);
-z&&(z.Altitude==1||z.EName=="oSnorkelZombie")&&z.getHit1(z,a.ballAttack*a.level);
+z&&(z.Altitude<2)&&z.getHit1(z,a.ballAttack*a.level);
 a.Spread(P,a)
 }
           $Z[a.id]&&($(a.Ele.NutHead).src=a.PicArr[12],
