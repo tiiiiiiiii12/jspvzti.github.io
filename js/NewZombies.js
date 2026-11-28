@@ -200,10 +200,6 @@ var oGargantuar = InheritO(oZombie, {
           oSym.addTask(1000, arguments.callee, [b]));
       }, [a]);
     } else {
-	  let c=oGargantuarBoss.prototype.PicArr;
-	  a.PicArr[a.ImplessWalkGif]=c[a.ImplessWalkGif];
-	  a.PicArr[a.ImplessAttackGif]=c[a.ImplessAttackGif];
-	  a.PicArr[a.ImplessDieGif]=c[a.ImplessDieGif];
       oSym.addTask(a.flycd, function(b) {
         $Z[b.id] && (b.Jump(b), oSym.addTask(b.flycd, arguments.callee, [b]));
       }, [a]);
@@ -251,7 +247,7 @@ var oGargantuar = InheritO(oZombie, {
           if (!k) {
             return
           }
-          k.DieGif = k.num<50?11:k.ImplessDieGif;
+          k.DieGif = k.jinyin&&k.num<50?11:k.ImplessDieGif;
           PlayAudio("ImpToLand");
           var AC = Math.max(GetC(k.ZX) - 4 * k.PZ, 3);
           oSym.addTask(100, ClearChild, [NewImg(0, k.PicArr[k.ImpToLandGif], "left:" + (GetX(AC) - 30) + "px;top:" + (k.pixelTop + 150) + "px;transform:" + (k.PZ ? "rotateY(0deg)" : "rotateY(180deg)") + ";z-index:" + k.zIndex, EDPZ)]);
@@ -265,7 +261,7 @@ var oGargantuar = InheritO(oZombie, {
           k.ChkActs1 = j.ChkActs1;
           k.EleBody.src = l;
         },
-        [g.id, g.PicArr[[g.NormalGif = g.num<50?g.PicArr[12]:g.ImplessWalkGif, g.AttackGif = g.num<50?g.PicArr[13]:g.ImplessAttackGif][g.isAttacking]]])
+        [g.id, g.PicArr[[g.NormalGif = g.jinyin&&g.num<50?12:g.ImplessWalkGif, g.AttackGif = g.num<50?g.PicArr[13]:g.ImplessAttackGif][g.isAttacking]]])
   },
   SunNum: 275,
   EName: "oGargantuar",
