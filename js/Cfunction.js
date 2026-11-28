@@ -223,7 +223,7 @@ oS = {
 	},
 	LoadTips: function() {
 		var b = NewEle("dTips", "div", "position:absolute;color:#fff;top:450px;width:100%;text-align:center;font-size:16px", "", EDAll),
-		a = ["本游戏自带调速功能", "在下方“指令行”中输入P(Z)+Alljinyin/nojinyin/normaljinyin可以打开植物（僵尸）的全精英/无精英/正常精英模式","在下方“指令行”中输入HPlook可以查看僵尸血量，HPlooknone则隐藏","不会玩?那就看游戏中的“帮助”吧！[doge]","为什么无法注册用户和创建关卡？因为我没有服务器","初次玩的朋友,请从第一关开始玩起,自然会有教学功能教你一步一步玩下去","游戏毫无难度?在目前进度下,可以尝试着设置更高的出怪倍率","为啥这么卡?如果你是IE6-8的用户,请使用IE9,Chrome,Firefox,Opera等更好的浏览器!","这是用什么语言写的?javascript,一个简单而又神奇的语言,纯的,JS!"];b.innerHTML = '<span style="font-weight:bold">游戏小贴士:</span><span>' + a[Math.floor(Math.random() * a.length)] + "</span>"
+		a = ["本游戏自带调速功能", "在下方“指令行”中输入P(Z)+AllVeteran/noVeteran/normalVeteran可以打开植物（僵尸）的全精英/无精英/正常精英模式","在下方“指令行”中输入HPlook可以查看僵尸血量，HPlooknone则隐藏","不会玩?那就看游戏中的“帮助”吧！[doge]","为什么无法注册用户和创建关卡？因为我没有服务器","初次玩的朋友,请从第一关开始玩起,自然会有教学功能教你一步一步玩下去","游戏毫无难度?在目前进度下,可以尝试着设置更高的出怪倍率","为啥这么卡?如果你是IE6-8的用户,请使用IE9,Chrome,Firefox,Opera等更好的浏览器!","这是用什么语言写的?javascript,一个简单而又神奇的语言,纯的,JS!"];b.innerHTML = '<span style="font-weight:bold">游戏小贴士:</span><span>' + a[Math.floor(Math.random() * a.length)] + "</span>"
 	},
 	LoadProgress: function(r, l, a, t, b) {
 		SetVisible($("dFlagMeter"));
@@ -288,11 +288,6 @@ oS = {
 		p.PicNum = w += i.length;
 		r = i.length;
 		z.style["pointer-events"] = "auto"; // 此配置对 IE 并不兼容，但为了提升体验还是加上了
-		y.style.cursor = "pointer";
-		y.onclick = function() {
-			oS.MustAllReady = false;
-			oS.LoadReady(oS)
-		};
 		while (r--) {
 			e(i[r], h)
 		}
@@ -852,7 +847,12 @@ SetTimeoutAirdropZombie:function(j, b, Num, h, pz) {//仿蹦极空投
   a = l.length;
   c = Num;
   while (c--) {
-    k[c] = (m[c] = new h[Math.floor(Math.random() * g)]).CustomBirth(Math.floor(Math.random() * oS.R + 1), Math.floor(j + Math.random() * d), 100, "auto")
+	let Z=h[Math.floor(Math.random() * g)];
+	let ZR=[];
+	for (i=1;i<=oS.R;i++){
+		Z.prototype.CanPass(i,oGd.$LF[i])&&ZR.push(i);
+	}
+    k[c] = (m[c] = new Z).CustomBirth(ZR[Math.floor(Math.random() * ZR.length)], Math.floor(j + Math.random() * d), 100, "auto")
   }
   oP.NumZombies += Num;
   asyncInnerHTML(k.join(""),
