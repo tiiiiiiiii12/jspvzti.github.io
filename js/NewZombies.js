@@ -261,7 +261,7 @@ var oGargantuar = InheritO(oZombie, {
           k.ChkActs1 = j.ChkActs1;
           k.EleBody.src = l;
         },
-        [g.id, g.PicArr[[g.NormalGif = g.jinyin&&g.num<50?12:g.ImplessWalkGif, g.AttackGif = g.num<50?g.PicArr[13]:g.ImplessAttackGif][g.isAttacking]]])
+        [g.id, g.PicArr[[g.NormalGif = g.jinyin&&g.num<50?12:g.ImplessWalkGif, g.AttackGif = g.num<50?13:g.ImplessAttackGif][g.isAttacking]]])
   },
   SunNum: 275,
   EName: "oGargantuar",
