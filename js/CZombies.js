@@ -1161,6 +1161,7 @@ lookHP:function(c){
           var g = $Z[f];
           g && g.beAttacked && (e.src = "images/Zombies/DancingZombie/Summon2.gif", oSym.addTask(10,
             function(t, s, x) {
+			if(!$Z[t])return;
               var h = $Z[t],
                 v = h.ZX,
                 m = h.ArDZ,
@@ -1460,7 +1461,7 @@ PicArr2: (function() {
         var Z = oZ.getArZ(a.ZX + 20, a.ZX + 100, a.R),
           len = Z.length;
         while (len--) {
-          Z[len] && (Z[len].EName != "oDuckyTubeZombie2") && (Z[len].EName != "oConeheadZombie") && (Z[len].Altitude == 1) && a.Ornaments && (
+          Z[len] && (Z[len].EName != "oDuckyTubeZombie2") && (Z[len].EName != "oConeheadZombie") && (Z[len].Altitude == 1)&& (Z[len].ChangeR == CZombies.prototype.ChangeR)&& a.Ornaments && (
             Z[len].ChangeR(Z[len]), Z[len].ChangeR = function() {},
             oSym.addTask(500, function(Z, len) {
               Z[len].ChangeR = CZombies.prototype.ChangeR
@@ -1581,7 +1582,7 @@ PicArr2: (function() {
 			a.OSpeed*=0.75;
 			oSym.addTask(1000,function(t){
 			if(!t.Ornaments&&(t.beAttacked)&&$Z[t.id]){
-			    t.OrnHP = 1100;
+			    t.OrnHP = 1100*t.level;
                 t.getHit=t.getHit1=t.getHit2=t.getHit3=t.getHit0=OrnIZombies.prototype.getHit0;
 				t.Ornaments=1,
 				t.PlayNormalballAudio = oBucketheadZombie.prototype.PlayNormalballAudio;
@@ -1610,7 +1611,7 @@ PicArr2: (function() {
 oFootballZombie = InheritO(oConeheadZombie, {
   EName: "oFootballZombie",
   CName: "橄榄球僵尸",
-  OrnHP: 1600,
+  OrnHP: 1800,
   Lvl: 4,
   SunNum: 200,
   StandGif: 11,
@@ -1618,28 +1619,48 @@ oFootballZombie = InheritO(oConeheadZombie, {
   height: 160,
   OSpeed: 3.2,
   Speed: 3.2,
+  LostPaperSpeed:3.2,
   shootPeaSpeed: 750,
   beAttackedPointL: 40,
   beAttackedPointR: 134,
   ZKind:-1,
+  AgainstDamage:800,
   PlayNormalballAudio: function() {
     PlayAudio("plastichit")
+  },
+  Run:function(a){
+	  a.isRunning=true;
+if(!a.beAttacked)return;
+	  var Rest=false;
+	  let z=oZ[a.PZ?"getHZ1":"getZ0"](a.ZX,a.R);
+	  z&&z.Altitude==1&&(z.getHit0(z,a.AgainstDamage,0),Rest=true,PlayAudio("Bowling_impact"));
+	  for (i=3;i>=1;i--){
+		  let p=oGd.$[a.R+"_"+GetC(a.ZX-10)+"_"+i];
+		  !Rest&&p&&p.canEat&&a.PZ&&(p.getHurt(a,3,a.AgainstDamage),Rest=true,PlayAudio("Bowling_impact"));
+	  }
+	  Rest&&(a.getr(a,a.WalkDirection?-80:80),a.EleBody.style.filter = "contrast(1.8)",a.FreeSetbodyTime=1,a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif],oSym.addTask(250,function(a){
+		  a.FreeSetbodyTime=0;
+                  a.isAttacking=0;
+		  a.Speed=(a.FreeSlowTime?a.LostPaperSpeed*0.5:a.LostPaperSpeed);
+		  a.OSpeed=a.LostPaperSpeed;
+		  a.isRunning=false;
+		  a.EleBody.src=a.PicArr[a.NormalGif]
+	  },[a]))
   },
   jinyinAct: function(a) {
     a.num = a.Privatenum||Math.random() * 100;
     if (a.num >= 50) {
-	  a.BodyType=1;
-	  a.EleBody.style.filter = "brightness(0.8) contrast(1.8)";
-      a.Speed *= 0.75;
-      a.OSpeed *= 0.75;
+	  a.EleBody.style.filter = "contrast(1.8)";
       a.getFreeze = function() {};
-      a.HP *= 2.5;
-      a.OrnHP *= 2;
+	  a.PrivateAct=function(a){
+		  if(a.OSpeed>=a.LostPaperSpeed*2) return (!a.isRunning&&(a.EleBody.style.filter = "brightness(0.8) contrast(1.8)"),a.Run(a));
+		  a.canWalk(a,a.id)&&(a.Speed+=0.04,a.OSpeed+=0.04);
+	  }
     } else {
 	  a.ZKind=-1;
       a.PicArr = a.PicArr3;
       a.EleBody.src = a.PicArr[a.NormalGif];
-      oSym.addTask(750, function(a) {
+      oSym.addTask(1000, function(a) {
         a.canWalk(a, a.id) && a.beAttacked &&a.ZX>=100&&a.ZX<=oS.W&&(a.BulletEle = NewImg(0, "images/interface/Zombie_catapult_basketball.png", "left:" + (a.AttackedLX) + "px;top:" + (GetY(a.R)-a.BulletTop) + "px;visibility:hidden;z-index:" + (a.zIndex + 2)),a.shootPea(a));
         $Z[a.id] ? oSym.addTask(a.shootPeaSpeed, arguments.callee, [a]) : a.BulletEle = null
       }, [a]);
@@ -1673,7 +1694,7 @@ oFootballZombie = InheritO(oConeheadZombie, {
 		}
         isHit > HitNum ? ClearChild(j) : (((n += (l = BDire ? -5 : 5)) > oS.W || n < 100) && (BDire = !BDire ? 1 : 0), j.style.left = (o += l) + "px", oSym.addTask(1, arguments.callee, [f, j, n, i, o, BDire, isHit, PZ,HitNum]))
       },
-      [b, $(b), a.ZX, a.R, a.ZX, a.PZ, 0, a.PZ,Math.floor(Math.random()*3+4)])
+      [b, $(b), a.ZX, a.R, a.ZX, a.PZ, 0, a.PZ,Math.floor(Math.random()*3+3)])
   },
   PicArr: (function() {
     var a = "images/Zombies/FootballZombie/";
@@ -1690,7 +1711,7 @@ oFootballZombie = InheritO(oConeheadZombie, {
   getShadow: function(a) {
     return "left:" + (a.beAttackedPointL + 15) + "px;top:" + (a.height - 22) + "px"
   },
-  Produce: '橄榄球僵尸的表演秀。<br>韧性：<font color="#FF0000">极高</font><br>精英形态一：黑橄榄，两倍头盔血量，速度减慢，免疫冻结<br>精英形态二：每隔一段时间射出一个篮球，篮球在植物与僵尸间回弹，回弹一定次数后销毁<br>速度：<font color="#FF0000">快</font><br>在球场上，橄榄球僵尸表现出110%的激情，他进攻防守样样在行。虽然他完全不知道橄榄球是什么，不然他也不会去踢篮球'
+  Produce: '橄榄球僵尸的表演秀。<br>韧性：<font color="#FF0000">极高</font><br>精英形态一：每隔一段时间蓄力冲撞植物<br>精英形态二：每隔一段时间射出一个篮球，篮球在植物与僵尸间回弹，回弹一定次数后销毁<br>速度：<font color="#FF0000">快</font><br>在球场上，橄榄球僵尸表现出110%的激情，他进攻防守样样在行。虽然他完全不知道橄榄球是什么，不然他也不会去踢篮球'
 }),
     oPoleVaultingZombie = InheritO(OrnNoneZombies, {
         EName: "oPoleVaultingZombie",
@@ -1802,9 +1823,9 @@ oFootballZombie = InheritO(oConeheadZombie, {
             return false
 		},
         getRaven: function(a) {
-            return !this.isAttacking && this.NormalAttack(this.id, a, $P[a].AttackedLX),
-                0
+            return 0
         },
+		LostPaperSpeed:1.6,
         NormalAttack: function(d, b, g) {
             var f = $Z[d],
                 a = f.Ele,
@@ -1828,7 +1849,7 @@ oFootballZombie = InheritO(oConeheadZombie, {
 			var Z=oZ[f.PZ?"getArHZ":"getArZ"](f.ZX-75,f.ZX+75,f.R);
 				      Zl=Z.length;
 				      while(Zl--){
-						  f&&f.canWalk(f,d)&&Z[Zl].getThump(1800);
+						  f&&f.canWalk(f,d)&&Z[Zl].getHit0(Z[Zl],1800);
 					  }
 			}
             oSym.addTask(50,
@@ -1846,13 +1867,13 @@ oFootballZombie = InheritO(oConeheadZombie, {
 						Z2;
                     h && ((k = $P[j]) && k.Stature > 0 ? (h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = q = k.AttackedRX) - h.beAttackedPointL) + h.beAttackedPointR, SetStyle(i, {
                         left: h.X + "px"
-					}),n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif", SetVisible(l), h.isAttacking = 0, h.Altitude = 1, h.OSpeed = h.Speed = 1.6, h.NormalGif = 9, h.LostHeadGif = 10, h.NormalAttack = (r = CZombies.prototype).NormalAttack,h.AttackZombie = r.AttackZombie, h.getCrushed = r.getCrushed, h.getFreeze = r.getFreeze, h.getRaven = r.getRaven) : (h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL, SetStyle(i, {
+					}),n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif", SetVisible(l), h.isAttacking = 0, h.Altitude = 1, h.OSpeed = h.Speed = h.LostPaperSpeed, h.NormalGif = 9, h.LostHeadGif = 10, h.NormalAttack = (r = CZombies.prototype).NormalAttack,h.AttackZombie = r.AttackZombie, h.getCrushed = r.getCrushed, h.getFreeze = r.getFreeze, h.getRaven = r.getRaven) : (h.ZX = h.AttackedLX = (h.X = (h.AttackedRX = g) - h.beAttackedPointR) + h.beAttackedPointL, SetStyle(i, {
                         left: h.X + "px"
                     }), n.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieJump2.gif" + $Random + Math.random(), SetVisible(l), oSym.addTask(80,
                         function(s, v) {
                             var u = $Z[s],
                                 t;
-                            u && (v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif", u.isAttacking = 0, u.Altitude = 1, u.OSpeed = u.Speed = 1.6, u.NormalGif = 9, u.LostHeadGif = 10,u.NormalAttack = (t = CZombies.prototype).NormalAttack, u.AttackZombie = t.AttackZombie, u.getCrushed = t.getCrushed, u.getFreeze = t.getFreeze, u.getRaven = t.getRaven)
+                            u && (v.src = "images/Zombies/PoleVaultingZombie/PoleVaultingZombieWalk.gif", u.isAttacking = 0, u.Altitude = 1, u.OSpeed = u.Speed = u.LostPaperSpeed, u.NormalGif = 9, u.LostHeadGif = 10,u.NormalAttack = (t = CZombies.prototype).NormalAttack, u.AttackZombie = t.AttackZombie, u.getCrushed = t.getCrushed, u.getFreeze = t.getFreeze, u.getRaven = t.getRaven)
                         },
                         [m, n])));
 					var C = GetC(h.ZX);
@@ -2068,18 +2089,19 @@ oFootballZombie = InheritO(oConeheadZombie, {
                         k.ChkActs =!k.WalkDirection?j.ChkActs:j.ChkActs1;
                         k.ChkActs1 = j.ChkActs1;
 						k.tasktime*=0.25;
+                        k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
+                        if (!k.beAttacked) {
+                            return
+                        }
 						if(k.jinyin&&!k.num){
 							k.jianshang*=3;
+							k.AKind=2;
 							for (t in $Z){
 								let u=$Z[t];
 								u&&u.PZ==k.PZ&&(u.EName=="oNewspaperZombie"||u.EName=="oGatlingPeaZombie")&&u.Ornaments&&u.getHit0(u,u.OrnHP,0)//全场读报类僵尸解封
 							}
 						}
 					k.num&&(k.PrivateAct=k.JudgeHidden);
-                        k.Speed && (k.Speed = !k.FreeSlowTime ? i : 0.5 * i);
-                        if (!k.beAttacked) {
-                            return
-                        }
                         !k.num&&PlayAudio("newspaper_rarrgh2");
                         k.EleBody.src = l;
                         k.JudgeAttack()
@@ -2121,6 +2143,35 @@ JudgeDirection:function(a){
         a.check = a.WalkDirection ? 0 : 1);
       !a.Ornaments && ClearChild($(P.FumeDoor))
 },
+FumeAttack:function(a,h,z){
+let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX : a.ZX + 240, a.R),
+        Tz = A.length;
+        for (let i = Math.max(GetC(a.ZX) - 3,1);i <= Math.min(9,GetC(a.ZX)); i++) {
+          for (let l = 0; l <= 3; l++) {
+            let m = oGd.$[a.R + "_" + i + "_" + l];
+	   i==(GetC(a.ZX)-1)&&m&&(a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif]);
+            a.PZ && m && (m.getHurt(a, 3, 25*a.level))
+          }
+        }
+        while (Tz--) {
+          (t = A[Tz]) && (t.Altitude == 1) && (t.getHit1(t, 25*a.level, 0))
+        }
+              EditImg($(z.FumeDoor), 0, "images/Plants/FumeShroom/FumeShroomAttack.gif", {}, 0);
+              PlayAudio("fume");
+              SetVisible($(h));
+              oSym.addTask(50, function(a, z) {
+                $Z[a.id]&& a.Ornaments && EditImg($(z.FumeDoor), 0, "images/Plants/FumeShroom/FumeShroom.gif", {}, 0)
+              }, [a, z]);
+              ImgSpriter(h, a.id, [
+                  ["0 0", 5, 1],
+                  ["0 -62px", 5, 2],
+                  ["0 -124px", 5, 3],
+                  ["0 -186px", 5, -1]
+                ], 0,
+                function(i) {
+                  SetHidden($(i))
+                })
+			},
   jinyinAct1:function(a){
 	  var z=a.Ele;
 	  a.ZKind=-1;
@@ -2137,35 +2188,19 @@ JudgeDirection:function(a){
       if (a.Ornaments && $Z[a.id]) {
         let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX : a.ZX + 240, a.R),
           Tz = A.length;
-        for (let i = GetC(a.ZX + 20) - 3; i <= GetC(a.ZX + 20); i++) {
+        for (let i = Math.max(GetC(a.ZX) - 3,1); i <= Math.min(9,GetC(a.ZX)); i++) {
           for (let l = 0; l <= 3; l++) {
             let m = oGd.$[a.R + "_" + i + "_" + l];
-            (Tz || (m && a.PZ)) && a.canWalk(a, a.id) ? (
-              EditImg($(z.FumeDoor), 0, "images/Plants/FumeShroom/FumeShroomAttack.gif", {}, 0),
-              PlayAudio("fume"),
-              SetVisible($(h)),
-              oSym.addTask(50, function(a, z) {
-                $Z[a.id]&&a.Ornaments && EditImg($(z.FumeDoor), 0, "images/Plants/FumeShroom/FumeShroom.gif", {}, 0)
-              }, [a, z]),
-              ImgSpriter(h, a.id, [
-                  ["0 0", 5, 1],
-                  ["0 -62px", 5, 2],
-                  ["0 -124px", 5, 3],
-                  ["0 -186px", 5, -1]
-                ], 0,
-                function(i) {
-                  SetHidden($(i))
-                }),
-              a.PZ && m && (m.getHurt(a, 3, 25*a.level))
-            ) : (a.Speed = a.OSpeed = a.LostPaperSpeed);
+            if((Tz || m && a.PZ) && a.canWalk(a, a.id)){
+			GetC(a.ZX)<=9&&(a.canAttack=true)
+			}
           }
         }
-        while (Tz--) {
-          (t = A[Tz]) && (t.Altitude == 1) && (t.getHit1(t, 25*a.level, 0))
-        }
+a.canAttack?a.FumeAttack(a,h,z):(a.EleBody.src=a.PicArr[a.NormalGif],a.OSpeed=a.LostPaperSpeed,a.Speed = !a.FreeSlowTime ? a.LostPaperSpeed : 0.5 * a.LostPaperSpeed)
       } else {
         ClearChild(h);
-        a.Speed = a.OSpeed = a.LostPaperSpeed;
+        a.OSpeed=a.LostPaperSpeed;
+		a.Speed = !a.FreeSlowTime ? a.LostPaperSpeed : 0.5 * a.LostPaperSpeed
       }
       a && oSym.addTask(140, arguments.callee, [a, a.id + "_Bullet", z])
     }, [a, a.id + "_Bullet", z])
@@ -2203,7 +2238,6 @@ p.oTrigger&&oT.delP(p),p.ChangeCallback(p),p.InitTrigger(p,p.id,p.R,p.C,p.Attack
     var z = a.Ele;
     a.num = a.Privatenum||Math.random() * 300;
 	a["jinyinAct"+Math.ceil(a.num*0.01)](a);
-    a.num<=100 && (a.OrnHP *= 0.75);
     a.num>200 && (a.OrnHP *= 2.5);
     a.BirthImg(a);
   },
@@ -2456,7 +2490,7 @@ p.oTrigger&&oT.delP(p),p.ChangeCallback(p),p.InitTrigger(p,p.id,p.R,p.C,p.Attack
 				top:(a.height - 25) + "px"
 			})
 		},
-        Produce: '鸭子救生圈能让僵尸能浮在水面上<br>水路普通僵尸精英形态：<font color="#FF0000">濒死时分裂两只小鸭子救生圈僵尸</font><br><font color="#FF0000">水路铁桶无精英</font><br>韧性：<font color="#FF0000">低</font><br>只在水池关卡出现</font></p>只有特定的僵尸才能成为救生圈僵尸。并不是每个僵尸都能胜任的。有些救生圈有点漏气，但他们没能注意到，所以他们离开并放弃了对脑子的渴求。',
+        Produce: '鸭子救生圈能让僵尸能浮在水面上<br>水路普通僵尸精英形态：<font color="#FF0000">体型变大，濒死时分裂两只小鸭子救生圈僵尸</font><br><font color="#FF0000">水路铁桶无精英</font><br>韧性：<font color="#FF0000">低</font><br>只在水池关卡出现</font></p>只有特定的僵尸才能成为救生圈僵尸。并不是每个僵尸都能胜任的。有些救生圈有点漏气，但他们没能注意到，所以他们离开并放弃了对脑子的渴求。',
         PicArr: (function() {
             var a = "images/Zombies/DuckyTubeZombie1/";
             return ["images/Card/Zombies/DuckyTubeZombie1.png", a + "0.gif", a + "Walk1.gif", a + "Walk2.gif", a + "1.gif", a + "Attack.gif", "images/Zombies/Zombie/ZombieHead.gif" + $Random, a + "Die.gif" + $Random]
@@ -2927,11 +2961,11 @@ a.Jump(a)
                 return 0
             },
 			getSlow:function(){},
-            OSpeed: 2.5,
-            Speed: 2.5,
+            OSpeed: 2.3,
+            Speed: 2.3,
             AKind: 2,
             Attack: 50,
-            Produce: '冰车僵尸运用冰雪，碾过你的植物，不减速<br>韧性：<font color="#FF0000">高</font><br>特点：<font color="#FF0000">碾压植物，留下条冰道</font><br>精英形态一：<font color="#FF0000">辣椒冰车，重度损伤时加速，加速前可抗一次致命伤害</font><br>精英形态二：<font color="#FF0000">寒冰菇冰车，每隔10s冻结周围植物5s并对其造成伤害，有25%减伤</font><br>经常被误以为是在驾驶着冰车的僵尸，但事实上冰车僵尸是种完全不同的生物形式，他与太空兽人联系更紧密而不是僵尸。',
+            Produce: '冰车僵尸运用冰雪，碾过你的植物，不减速，自身死亡并且冰道存在时每隔10秒召唤一只冰头僵尸<br>韧性：<font color="#FF0000">高</font><br>特点：<font color="#FF0000">碾压植物，留下条冰道</font><br>精英形态一：<font color="#FF0000">辣椒冰车，重度损伤时加速，加速前可抗一次致命伤害</font><br>精英形态二：<font color="#FF0000">寒冰菇冰车，每隔10s冻结周围植物5s并对其造成伤害，有25%减伤</font><br>经常被误以为是在驾驶着冰车的僵尸，但事实上冰车僵尸是种完全不同的生物形式，他与太空兽人联系更紧密而不是僵尸。',
             PicArr: (function() {
                 var b = "images/Zombies/Zomboni/";
                 return ["images/Card/Zombies/Zomboni.png", b + "0.gif", b + "1.gif", b + "2.gif", b + "3.gif", b + "4.gif", b + "5.gif" + $Random, b + "BoomDie.gif" + $Random, b + "ice.png", b + "ice_cap.png"]
@@ -3104,9 +3138,16 @@ a.Jump(a)
                     b = d.R,
                     e = $("dIceCar" + b),
                     c = oGd.$Ice[b];
- 
+				oSym.addTask(999,function(d,b,c){
+					let Z;
+					try{
+					c&&(Z=CustomZombie(oConeheadZombie,b,d.PZ?10:0,!d.PZ),Z.jinyinnum=100,Z.Privatenum=25,Z.PrivateBirth = function(b) {
+        b.EleBody.style.top = (b.height) + "px";
+        b.AppearDownZ(b);
+      },oSym.addTask(1000,arguments.callee,[d,b,c]))
+					}catch{}
+				},[d,b,c]);
                 if (d.PointZombie) return; // 如果冰车已经进入家门，则不产冰
- 
                 e && e.childNodes[1] && SetBlock(e.childNodes[1]);
                 (--c[0]) <= 0 && oSym.addTask(3000,
                     function(k, h) {
@@ -3230,7 +3271,7 @@ a.Jump(a)
             return ["images/Card/Zombies/DolphinRiderZombie.png", a + "0.gif", a + "Walk1.gif", a + "Walk2.gif", a + "1.gif", a + "Attack.gif", a + "Head.gif" + $Random, a + "Die.gif" + $Random, a + "Jump.gif" + $Random, a + "Jump2.gif" + $Random, a + "Walk3.gif", a + "Walk4.gif", a + "Die2.gif" + $Random, a + "Jump3.gif" + $Random]
         })(),
         AudioArr: ["dolphin_before_jumping", "dolphin_appears", "zombie_entering_water"],
-        Produce: '海豚骑士僵尸善于利用你水池防御的弱点。<p>韧性：<font color="#FF0000">中</font><br>速度：<font color="#FF0000">快，慢（跳越后）</font><br>特点：<font color="#FF0000">跃过他所遇到的第一株植物，出场时有5秒无敌</font><br>精英形态一：<font color="#FF0000">跳跃后给跳过的植物搭上梯子</font><br>精英形态二：<font color="#FF0000">跳跃距离更远，且跳跃完毕一段时间后会重新获得一次跳跃机会</font><br>只在水池关卡出现</font></p>那海豚其实也是个僵尸。',
+        Produce: '海豚骑士僵尸善于利用你水池防御的弱点。<p>韧性：<font color="#FF0000">中</font><br>速度：<font color="#FF0000">快，慢（跳越后）</font><br>特点：<font color="#FF0000">跃过他所遇到的第一株植物，出场时有5秒无敌</font><br>精英形态一：<font color="#FF0000">跳跃后给跳过的植物搭上梯子</font><br>精英形态二：<font color="#FF0000">跳跃距离更远，跳跃完毕后隐身</font><br>只在水池关卡出现</font></p>那海豚其实也是个僵尸。',
         BirthCallBack: function(a) {
             PlayAudio("dolphin_appears");
 			a.jianshang=0;
@@ -3241,7 +3282,7 @@ a.Jump(a)
             a.beAttacked && (PlayAudio("zombie_entering_water"), a.Altitude = 2, SetHidden(a.EleShadow), a.EleBody.src = a.PicArr[8] + Math.random(), oSym.addTask(240,
                 function(d, b) {
                     var c;
-                    $Z[d] && b.beAttacked && (b.WalkStatus = 1, b.Altitude = 1, b.OSpeed = b.Speed = 16.2, SetStyle(b.Ele, {
+                    $Z[d] && b.beAttacked && (b.WalkStatus = 1, b.Altitude = 1, b.OSpeed = b.Speed = b.jinyin?10.8:16.2, SetStyle(b.Ele, {
                         left: (c = b.X -= 140) + "px"
                     }), b.AttackedLX = c + (b.beAttackedPointL = 185), b.AttackedRX = c + (b.beAttackedPointR = 265), b.EleBody.src = b.PicArr[b.NormalGif = b.WalkGif1], b.ChkActs = !b.WalkDirection?b.ChkActsL2:b.ChkActs1)
                 },
@@ -3258,7 +3299,7 @@ a.Jump(a)
         })();
 		a.EleBody.src=(a.Altitude==1?a.PicArr[2]:a.PicArr[8])
 		}else{
-			a.plusJump=60;
+			a.plusJump=120;
 			a.Ele.style.opacity=0.7;
 		}
 		},
@@ -3342,15 +3383,7 @@ a.Jump(a)
                             h.getFreeze = s.getFreeze;
                             h.getRaven = s.getRaven;
                             h.AttackZombie= s.AttackZombie;
-							h.jinyin&&oSym.addTask(Math.random()*200+500,function(h){
-							if(h&&h.beAttacked&&h.num<50){
-							let z=CustomZombie(oDolphinRiderZombie,h.R,GetC(h.ZX),!h.PZ);
-								z.HP=z.MaxHP=h.HP;
-								z.jinyinnum=100;
-								z.Privatenum=h.num;
-								h.DisappearDie()//清除原僵尸
-							}
-							},[h]);
+							h.jinyin&&h.num<50&&SetHidden(h.Ele);
                         };
                     h && ((k = $P[j]) && k.Stature > 0 ? (h.AttackedRX = (h.X = (h.AttackedLX = h.ZX = r = k.AttackedRX) - (h.beAttackedPointL = 45)) + (h.beAttackedPointR = 100), SetStyle(i, {
                         left: h.X + "px"
@@ -3557,7 +3590,7 @@ oJackinTheBoxZombie = InheritO(OrnNoneZombies, {
         }),
         a.check = a.WalkDirection?0:1);
       if (a.num<50&&a.jinyin&& !a.opennum) {
-oZ["getAr"+(a.WalkDirection?"HZ":"Z")](100,oS.W,a.R).length>1&&oZ["getAr"+(a.WalkDirection?"HZ":"Z")](!a.WalkDirection?100:a.ZX,!a.WalkDirection?a.ZX:oS.W,a.R).length&&a.getr(a,a.PZ?-a.Speed:a.Speed);
+oZ["getAr"+(a.WalkDirection?"HZ":"Z")](100,oS.W,a.R).length>1&&oZ["getAr"+(a.WalkDirection?"HZ":"Z")](!a.WalkDirection?100:a.ZX,!a.WalkDirection?a.ZX:oS.W,a.R).length&&a.canWalk(a,a.id)&&a.getr(a,a.PZ?-a.Speed:a.Speed);
         a.canWalk(a, a.id) && a.beAttacked && (a.HP < 210) && (a.OpenBox(a.id), a.opennum = true)
       }
     }
@@ -3569,6 +3602,7 @@ oZ["getAr"+(a.WalkDirection?"HZ":"Z")](100,oS.W,a.R).length>1&&oZ["getAr"+(a.Wal
   MagnetBox:function(a){
 	  if(a.Status){
 	!--oGd.$JackinTheBox && StopAudio("jackinthebox");
+	  a.Status=0;
 	  a.GoingDie=a.NormalDie;
 	  a.jinyin&&ClearChild($(a.Ele.JaHead));
 	  a.NormalGif=a.LostBoxGif;
@@ -3713,7 +3747,7 @@ if(!a.isDie){
 	if(!a.isDie){
 	a.isDie=true;
     a.PrivateDie && a.PrivateDie(a);
-    a.Status && !--oGd.$JackinTheBox && StopAudio("jackinthebox");
+    a.Status && !--oGd.$JackinTheBox&& StopAudio("jackinthebox");
     a.EleBody.src = a.PicArr[a.BoomDieGif] + Math.random();
     oSym.addTask(300, ClearChild, [a.Ele]);
     a.HP = 0;
