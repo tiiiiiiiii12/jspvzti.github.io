@@ -184,7 +184,7 @@ oS = {
 		EDNewFlagMeter = $("dFlagMeter").cloneNode(true);
 		ESSunNum = $("sSunNum");
 		this.AudioArr = [];
-		this.MustAllReady = false;
+		this.MustAllReady = true;
 		this.LoadAccess = null;
 		this.InitLawnMower = null;
 		this.StartGame = null;
@@ -379,9 +379,6 @@ oS = {
 	},
 	LoadReady: function(f) {
 		var c = $("dFlagMeterTitle");
-		if (c.onclick == null) {
-			return
-		}
 		if (f.CenterContent) {
 			var e = oS.Lvl;
 			if (oS.MustAllReady && oS.DisplayAD) {
