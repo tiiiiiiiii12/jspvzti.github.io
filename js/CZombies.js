@@ -2187,16 +2187,16 @@ let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX 
       "div", "position:absolute;transform:" + (a.PZ ? "rotateY(180deg);" : "rotateY(0deg);") + "visibility:hidden;width:343px;height:62px;left:" + (a.PZ ? "-250" : "40") + "px;top:70px;background:url(images/Plants/FumeShroom/FumeShroomBullet.gif);z-index:" + (a.zIndex + 1), 0, a.Ele), oSym.addTask(1, function(a, h, z) {
       if (a.Ornaments && $Z[a.id]) {
         let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX : a.ZX + 240, a.R),
-          Tz = A.length;
+          Tz = A.length,canAttack;
         for (let i = Math.max(GetC(a.ZX) - 3,1); i <= Math.min(9,GetC(a.ZX)); i++) {
           for (let l = 0; l <= 3; l++) {
             let m = oGd.$[a.R + "_" + i + "_" + l];
             if((Tz || m && a.PZ) && a.canWalk(a, a.id)){
-			GetC(a.ZX)<=9&&(a.canAttack=true)
+			GetC(a.ZX)<=9&&(canAttack=true)
 			}
           }
         }
-a.canAttack?a.FumeAttack(a,h,z):(a.EleBody.src=a.PicArr[a.NormalGif],a.OSpeed=a.LostPaperSpeed,a.Speed = !a.FreeSlowTime ? a.LostPaperSpeed : 0.5 * a.LostPaperSpeed)
+canAttack?a.FumeAttack(a,h,z):(a.EleBody.src=a.PicArr[a.NormalGif],a.OSpeed=a.LostPaperSpeed,a.Speed = !a.FreeSlowTime ? a.LostPaperSpeed : 0.5 * a.LostPaperSpeed)
       } else {
         ClearChild(h);
         a.OSpeed=a.LostPaperSpeed;
