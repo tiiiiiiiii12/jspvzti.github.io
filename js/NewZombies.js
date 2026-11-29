@@ -8,6 +8,8 @@ var oGargantuar = InheritO(oZombie, {
   ImplessDieGif: 6,
   ImplessWalkGif: 8,
   DieGif: 7,
+  Speed:2,
+  OSpeed:2,
   throwImpnum: 1,
   Lvl: 7,
   HitAttack:1000,
