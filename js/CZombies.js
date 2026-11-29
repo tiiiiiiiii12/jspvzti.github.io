@@ -2146,6 +2146,7 @@ JudgeDirection:function(a){
 FumeAttack:function(a,h,z){
 let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 200 : a.ZX, a.PZ ? a.ZX : a.ZX + 200, a.R),
         Tz = A.length;
+	    Tz&&(a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif]);
         for (let i = Math.max(GetC(a.ZX) - 2,1);i <= Math.min(9,GetC(a.ZX)); i++) {
           for (let l = 0; l <= 3; l++) {
             let m = oGd.$[a.R + "_" + i + "_" + l];
