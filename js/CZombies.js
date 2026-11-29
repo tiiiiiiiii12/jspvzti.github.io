@@ -3138,13 +3138,13 @@ a.Jump(a)
                     b = d.R,
                     e = $("dIceCar" + b),
                     c = oGd.$Ice[b];
-				oSym.addTask(999,function(d,b,c){
+				oSym.addTask(2500,function(d,b,c){
 					let Z;
 					try{
-					c&&(Z=CustomZombie(oConeheadZombie,b,d.PZ?10:0,!d.PZ),Z.jinyinnum=100,Z.Privatenum=25,Z.PrivateBirth = function(b) {
+					c&&(Z=CustomZombie(oConeheadZombie,b,d.PZ?10:0,!d.PZ),Z.PrivateBirth = function(b) {
         b.EleBody.style.top = (b.height) + "px";
         b.AppearDownZ(b);
-      },oSym.addTask(1000,arguments.callee,[d,b,c]))
+      },Z.jinyinnum=100,Z.Privatenum=25,oSym.addTask(1000,arguments.callee,[d,b,c]))
 					}catch{}
 				},[d,b,c]);
                 if (d.PointZombie) return; // 如果冰车已经进入家门，则不产冰
