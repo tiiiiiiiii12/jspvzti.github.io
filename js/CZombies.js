@@ -2144,9 +2144,9 @@ JudgeDirection:function(a){
       !a.Ornaments && ClearChild($(P.FumeDoor))
 },
 FumeAttack:function(a,h,z){
-let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX : a.ZX + 240, a.R),
+let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 200 : a.ZX, a.PZ ? a.ZX : a.ZX + 200, a.R),
         Tz = A.length;
-        for (let i = Math.max(GetC(a.ZX) - 3,1);i <= Math.min(9,GetC(a.ZX)); i++) {
+        for (let i = Math.max(GetC(a.ZX) - 2,1);i <= Math.min(9,GetC(a.ZX)); i++) {
           for (let l = 0; l <= 3; l++) {
             let m = oGd.$[a.R + "_" + i + "_" + l];
 	   i==(GetC(a.ZX)-1)&&m&&(a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif]);
@@ -2186,9 +2186,9 @@ let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX 
 	  NewEle(a.id + "_Bullet",
       "div", "position:absolute;transform:" + (a.PZ ? "rotateY(180deg);" : "rotateY(0deg);") + "visibility:hidden;width:343px;height:62px;left:" + (a.PZ ? "-250" : "40") + "px;top:70px;background:url(images/Plants/FumeShroom/FumeShroomBullet.gif);z-index:" + (a.zIndex + 1), 0, a.Ele), oSym.addTask(1, function(a, h, z) {
       if (a.Ornaments && $Z[a.id]) {
-        let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 240 : a.ZX, a.PZ ? a.ZX : a.ZX + 240, a.R),
+        let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 200 : a.ZX, a.PZ ? a.ZX : a.ZX + 200, a.R),
           Tz = A.length,canAttack;
-        for (let i = Math.max(GetC(a.ZX) - 3,1); i <= Math.min(9,GetC(a.ZX)); i++) {
+        for (let i = Math.max(GetC(a.ZX) - 2,1); i <= Math.min(9,GetC(a.ZX)); i++) {
           for (let l = 0; l <= 3; l++) {
             let m = oGd.$[a.R + "_" + i + "_" + l];
             if((Tz || m && a.PZ) && a.canWalk(a, a.id)){
