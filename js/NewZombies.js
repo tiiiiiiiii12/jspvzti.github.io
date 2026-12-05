@@ -1171,7 +1171,7 @@ oCatapultZombie=InheritO(oZomboni,{
 	CName:"投石车僵尸",
 	HP:850,
 	Lvl:4,
-	SunNum:225,
+	SunNum:175,
 	Speed:3.5,
 	OSpeed:3.5,
 LostPaperSpeed:3.5,
@@ -1417,7 +1417,7 @@ oGatlingPeaZombie = InheritO(oNewspaperZombie, {
   Lvl: 4,
   HP: 600,
   shootPeaSpeed: 15,
-  SunNum: 150,
+  SunNum: 175,
   ZKind:1,
   LostPaperSpeed:4.8,
   PicArr: (function() {
