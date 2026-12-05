@@ -2596,7 +2596,6 @@ jinyinAttackGif2: 8,
 		night:true,
         SleepGif: 3,
 		Attack:25,
-		jinyinAct:oPumpkinHead.prototype.jinyinAct,
         PicArr: ["images/Card/Plants/FumeShroom.png", "images/Plants/FumeShroom/0.gif", "images/Plants/FumeShroom/FumeShroom.gif", "images/Plants/FumeShroom/FumeShroomSleep.gif", "images/Plants/FumeShroom/FumeShroomAttack.gif", "images/Plants/FumeShroom/FumeShroomBullet.gif"],
         AudioArr: ["fume"],
         Tooltip: "喷射可以穿过门板的气液",
@@ -2633,7 +2632,8 @@ jinyinAttackGif2: 8,
             ]
         },
 		jinyinAct:function(a){
-			a.Attack*=1.6
+			a.Attack*=1.6;
+			oPumpkinHead.prototype.jinyinAct(a);
 		},
         NormalAttack: function() {
             PlayAudio("fume");
