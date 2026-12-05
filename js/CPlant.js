@@ -2258,11 +2258,11 @@ let B=a.EleBody;
 		a.EleBody.style.opacity = 0.5;
 	},[a])
 	},
-	NormalAttack1: function() {
+	NormalAttack1: function(d) {
 		var d=this;
-		var a=oZ.getArZ(this.AttackedLX-40,this.AttackedRX+40,this.R),
+		var a=oZ.getArZ(d.AttackedLX-40,d.AttackedRX+40,d.R),
 			b=a.length;
-		b&&oGd.$[d.R+"_"+d.C+d.PKind]&&oGd.$[d.R+"_"+d.C+d.PKind].Die();//别问我为什么不用d.Die()，问就是会崩溃
+		b&&CustomSpecial(oSpikerockShadow,d.R,d.C);//别问我为什么不用d.Die()，问就是会崩溃
 	while(b--){
 		var c = a[b];
 		c&&((c.EName=="oZomboni"||c.EName=="oCatapultZombie")?c.flatTire():(c.flatTire(),c.getHit2(c,this.Attack, 0)))
@@ -3263,6 +3263,7 @@ NormalAttack2: function() {
         Produce: '毁灭菇可以摧毁大范围的僵尸，并留下一个不能种植物的大弹坑，弹坑消失后产生二次爆炸<p>伤害：<font color="#FF0000">极高(2700)</font><br>范围：<font color="#FF0000">大范围内的所有僵尸</font><br>用法：<font color="#FF0000">单独使用，立即生效</font><br>特点：<font color="#FF0000">留下一个弹坑<br>白天睡觉</font></p>“我赐僵尸下地狱”',
         InitTrigger: function() {},
         AudioArr: ["doomshroom"],
+		jinyinAct:function(){},
         BirthStyle: function(c, d, b, a) {
             oS.DKind ? (c.Sleep = 1, b.childNodes[1].src = c.PicArr[c.SleepGif]) : (c.Sleep = 0, c.getHurt = function() {},
                 b.childNodes[1].src = "images/Plants/DoomShroom/BeginBoom.gif", c.NormalAttack(d));
@@ -3349,19 +3350,18 @@ NormalAttack2: function() {
                 default:
             }
             oSym.addTask(6000,
-                function(g) {
+                function(g,b,d) {
                     var h = b + "_" + d;
                     g.style.backgroundPosition = "100% 0";
                     oGd.$Crater[h] = 2;
                     oSym.addTask(6000,
-                        function(i, j) {
+                        function(i, j,b,d) {
                             ClearChild(i);
 							CustomSpecial(oDoomShroom,b,d).CraterBoom=true;
                             delete oGd.$Crater[j]
                         },
-                        [g, h])
-                },
-                [a])
+                        [g, h,b,d])
+                },[a,b,d])
         }
 		}
     }),
