@@ -128,9 +128,20 @@ oS.Init({
 				var RandomDave = { "toString": function () { return "crazydavelong" + Math.floor(1 + Math.random() * 3); } };
 				
 				CreateSpeaking([
+					[						
+						"images/interface/Dave3.gif", 200, "images/interface/Dave.gif", RandomDave, 
+						"我最近刚打听到，僵尸们选定了新的进攻地点。（点击继续）"
+					], 
 					[
 						"images/interface/Dave3.gif", 200, "images/interface/Dave.gif", RandomDave, 
-						"我和我的哥们，弗莱科斯卡斯特·哈维，以前在无聊的时候就打花瓶。（点击继续）"
+						"我们恐怕不会在这儿呆多久了。（点击继续）"
+					], 
+					[
+						"images/interface/Dave3.gif", 200, "images/interface/Dave.gif", RandomDave, 
+						"不过现在没什么僵尸，我们就打打花瓶吧！（点击继续）"
+					], 
+						"images/interface/Dave3.gif", 200, "images/interface/Dave.gif", RandomDave, 
+						"我和我的哥们，弗莱科斯卡斯特·哈维，以前在无聊的时候就打花瓶，感觉这样老通透了（点击继续）"
 					], 
 					[
 						"images/interface/Dave3.gif", 200, "images/interface/Dave.gif", RandomDave, 
@@ -222,6 +233,4 @@ oS.Init({
 				break;
 		}
 	}
-
 });
-
