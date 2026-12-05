@@ -1796,6 +1796,9 @@ var Z=oZ[a.PZ?"getArHZ":"getArZ"](a.ZX-20,a.ZX+40,a.R);
         Z[Zl].getHit0(Z[Zl],a.level*1150);
     }
 };
+c.PrivateDie=function(a){
+	a.Shadow&&$Z[a.Shadow.id]&&a.Shadow.DisappearDie();
+};
 c.PrivateAct=function(a){
 if(a.NoPogo)return;
 a.isAttacking?a.JumpZX&&(a.NormalAttack(a.id,0,a.JumpZX),a.JumpZX=0):!a.Shadow&&GetC(a.ZX)<9&&a.ReadyJump(a)
