@@ -2262,9 +2262,10 @@ let B=a.EleBody;
 		var d=this;
 		var a=oZ.getArZ(this.AttackedLX-40,this.AttackedRX+40,this.R),
 			b=a.length;
+		b&&oGd.$[d.R+"_"+d.C+d.PKind]&&oGd.$[d.R+"_"+d.C+d.PKind].Die();//别问我为什么不用d.Die()，问就是会崩溃
 	while(b--){
 		var c = a[b];
-		c&&((c.EName=="oZomboni"||c.EName=="oCatapultZombie")?c.flatTire():(c.flatTire(),c.getHit2(c,this.Attack, 0)),$P[d.id]&&d.Die())
+		c&&((c.EName=="oZomboni"||c.EName=="oCatapultZombie")?c.flatTire():(c.flatTire(),c.getHit2(c,this.Attack, 0)))
 	}
 	},
 	NormalAttack: function() {
