@@ -49,6 +49,7 @@ var CZombies = function(b, a) {
                 CanPass: function(d, c) {
                     return c && c != 2
                 },
+			    PrivateAct:function(){},
                 CanGrow: function(d, c, e) {
                     return this.CanPass(c, oGd.$LF[c]) && (oS.ArP ? e > oS.ArP.ArC[1] : true);
                 },
