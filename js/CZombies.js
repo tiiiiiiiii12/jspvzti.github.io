@@ -1624,7 +1624,7 @@ oFootballZombie = InheritO(oConeheadZombie, {
   beAttackedPointL: 40,
   beAttackedPointR: 134,
   ZKind:-1,
-  AgainstDamage:800,
+  AgainstDamage:1000,
   PlayNormalballAudio: function() {
     PlayAudio("plastichit")
   },
@@ -1636,11 +1636,11 @@ if(!a.beAttacked)return;
 	  z&&z.Altitude==1&&(z.getHit0(z,a.AgainstDamage,0),Rest=true,PlayAudio("Bowling_impact"));
 	  for (i=3;i>=1;i--){
 		  let p=oGd.$[a.R+"_"+GetC(a.ZX-10)+"_"+i];
-		  !Rest&&p&&p.canEat&&a.PZ&&(p.getHurt(a,3,a.AgainstDamage),Rest=true,PlayAudio("Bowling_impact"));
+		  !Rest&&p&&p.canEat&&a.PZ&&(p.getHurt(a,3,a.AgainstDamage),Rest=true,PlayAudio("bowling_impact"));
 	  }
-	  Rest&&(a.getr(a,a.WalkDirection?-80:80),a.EleBody.style.filter = "contrast(1.8)",a.FreeSetbodyTime=1,a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif],oSym.addTask(250,function(a){
+	  Rest&&(a.getr(a,a.WalkDirection?-120:120),a.EleBody.style.filter = "contrast(1.8)",a.FreeSetbodyTime=1,a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif],oSym.addTask(a.Ornaments*250,function(a){
 		  a.FreeSetbodyTime=0;
-                  a.isAttacking=0;
+          a.isAttacking=0;
 		  a.Speed=(a.FreeSlowTime?a.LostPaperSpeed*0.5:a.LostPaperSpeed);
 		  a.OSpeed=a.LostPaperSpeed;
 		  a.isRunning=false;
@@ -1649,11 +1649,12 @@ if(!a.beAttacked)return;
   },
   jinyinAct: function(a) {
     a.num = a.Privatenum||Math.random() * 100;
+	a.HP*=2;
     if (a.num >= 50) {
 	  a.EleBody.style.filter = "contrast(1.8)";
       a.getFreeze = function() {};
 	  a.PrivateAct=function(a){
-		  if(a.OSpeed>=a.LostPaperSpeed*2) return (!a.isRunning&&(a.EleBody.style.filter = "brightness(0.8) contrast(1.8)"),a.Run(a));
+		  if(a.OSpeed>=a.LostPaperSpeed*2*a.Ornaments) return (!a.isRunning&&(a.EleBody.style.filter = "brightness(0.8) contrast(1.8)"),a.Run(a));
 		  a.canWalk(a,a.id)&&(a.Speed+=0.04,a.OSpeed+=0.04);
 	  }
     } else {
