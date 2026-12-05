@@ -3362,6 +3362,7 @@ NormalAttack2: function() {
                 },
                 [a])
         }
+		}
     }),
     oTangleKelp = InheritO(CPlants, {
         EName: "oTangleKelp",
