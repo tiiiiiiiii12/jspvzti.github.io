@@ -1638,7 +1638,7 @@ if(!a.beAttacked)return;
 		  let p=oGd.$[a.R+"_"+GetC(a.ZX-10)+"_"+i];
 		  !Rest&&p&&p.canEat&&a.PZ&&(p.getHurt(a,3,a.AgainstDamage),Rest=true,PlayAudio("bowling_impact"));
 	  }
-	  Rest&&(a.getr(a,a.WalkDirection?-120:120),a.EleBody.style.filter = "contrast(1.8)",a.FreeSetbodyTime=1,a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif],oSym.addTask(a.Ornaments*250,function(a){
+	  Rest&&(a.getr(a,a.WalkDirection?-120:120),a.EleBody.style.filter = "contrast(1.8)",a.FreeSetbodyTime=1,a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif],oSym.addTask(a.Ornaments*400,function(a){
 		  a.FreeSetbodyTime=0;
           a.isAttacking=0;
 		  a.Speed=(a.FreeSlowTime?(a.Ornaments?a.LostPaperSpeed*0.5:a.LostPaperSpeed):(a.Ornaments?a.LostPaperSpeed:a.LostPaperSpeed*2));
@@ -1650,10 +1650,10 @@ if(!a.beAttacked)return;
   jinyinAct: function(a) {
     a.num = a.Privatenum||Math.random() * 100;
     if (a.num >= 50) {
-	  a.HP*=2;
 	  a.EleBody.style.filter = "contrast(1.8)";
       a.getFreeze = function() {};
 	  a.PrivateAct=function(a){
+		  if(!a.beAttacked)return;
 		  if(a.OSpeed>=a.LostPaperSpeed*2*a.Ornaments) return (!a.isRunning&&(a.EleBody.style.filter = "brightness(0.8) contrast(1.8)"),a.Run(a));
 		  a.canWalk(a,a.id)&&(a.Speed+=0.04,a.OSpeed+=0.04);
 	  }
