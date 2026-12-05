@@ -1415,7 +1415,7 @@ PicArr2: (function() {
 			z.FreeSetBodyTime=0;
 			}, [z,Img]);
 		};
-		a.OrnHP=1600*a.level;
+		a.OrnHP=1800*a.level;
 		a.PicArr=a.PicArr2;
 		a.EleBody.src=a.PicArr[a.NormalGif];
 		a.getHit=a.getHit0=a.getHit1=a.getHit2=a.getHit3=OrnIZombies.prototype.getHit0;
@@ -1649,8 +1649,8 @@ if(!a.beAttacked)return;
   },
   jinyinAct: function(a) {
     a.num = a.Privatenum||Math.random() * 100;
-	a.HP*=2;
     if (a.num >= 50) {
+	  a.HP*=2;
 	  a.EleBody.style.filter = "contrast(1.8)";
       a.getFreeze = function() {};
 	  a.PrivateAct=function(a){
