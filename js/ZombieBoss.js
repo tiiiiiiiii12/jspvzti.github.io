@@ -43,8 +43,13 @@ PicArr: (function() {
 getFreeze:function(){},
   CheckSkill:function(a){
 	for(i=1;i<=oS.R;i++){
-		PrivateTombstones(i,a.PZ?9:1);
-		PrivateTombstones(i,a.PZ?8:2)
+		if(a.PZ){
+		PrivateTombstones(i,9);
+		PrivateTombstones(i,8)
+		}else{
+		PrivateTombstones(i,9);
+		PrivateTombstones(i,8)
+			 }
 	}
 	PlayAudio("explosion");
     oSym.addTask(1000, function(a) {
