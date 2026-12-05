@@ -231,51 +231,7 @@ oS.Init({
 	LoadAccess: function(a) {
 	if($User.Visitor.Progress<43)return document.write("跳关好玩吗？");
 	oAudio["Look up at the Sky"].playbackRate=Math.random()*0.7+0.7;//音乐变速
-	NewEle("DivTeach", "div", 0, 0, EDAll);
-		(function(d) {
-			var b = arguments.callee,
-				c = $("DivTeach");
-			switch (d) {
-				case 0:
-            innerText(c, "……",1);
-						c.onclick = function() {
-							oSym.addTask(50, b, [1]);
-							c.onclick=null;
-						};
-					break;
-				case 1:
-					c.onclick = function() {
-						oSym.addTask(50, b, [2]);
-						c.onclick=null;
-					};
-					innerText(c, "看来戴夫是凶多吉少了",1);
-					break;
-				case 2:
-						c.onclick = function() {
-							oSym.addTask(50, b, [3]);
-							c.onclick=null;
-						};
-					innerText(c, "前院开始变得无法预料",1);
-					break;
-				case 3:
-						c.onclick = function() {
-							oSym.addTask(50, b, [4]);
-							c.onclick=null;
-					};
-					innerText(c, "甚至能感觉到所见的僵尸已经大变样了",1);
-					break;
-				case 4:
-						c.onclick = function() {
-							oSym.addTask(50, b, [5]);
-							c.onclick=null;
-						};
-					innerText(c, "唉，祸福各由天命吧。",1);
-					break;
-				case 5:
-			ClearChild($("DivTeach"));
-			a(0)
-			}
-		})(0)
+    a(0)
 	}
 }, {
 	AZ: [
