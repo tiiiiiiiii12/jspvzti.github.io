@@ -282,7 +282,7 @@ getLadder:function() {
                         c,
                         d,
                         f;
-                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c], ClearChild($("dTombstones" + c)),delete oGd.$Crater[c], ClearChild($(c+"_crater")),CustomSpecial(oDoomShroomd,d,f).CraterBoom=true,e.Die(), 
+                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c], ClearChild($("dTombstones" + c)),delete oGd.$Crater[c], ClearChild($(c+"_crater")),CustomSpecial(oDoomShroom,d,f).CraterBoom=true,e.Die(), 
                           oS.StaticCard && AppearSun(Math.floor(GetX(f) + Math.random() * 41), GetY(d), 40, 0))
                 },
                 [a.id])
@@ -3279,7 +3279,7 @@ NormalAttack2: function() {
             a.NormalAttack(b)
         },
         NormalAttack: function(a) {
-            oSym.addTask(a.CraterBoom?0:100,
+            oSym.addTask(this.CraterBoom?0:100,
                 function(c) {
                     var d = $P[c],
                         q = c + "_Boom";
@@ -3306,9 +3306,9 @@ NormalAttack2: function() {
 						}
                         } while (h++ < f);
                         PlayAudio("doomshroom");
-                        d.Die();
                         (o = j[r + "_" + 0]) && o.Die();
                         (o = j[r + "_" + 2]) && o.Die();
+						d.Die();
                         NewEle(q, "div", "position:absolute;overflow:hidden;z-index:" + (d.zIndex + 2) + ";width:283px;height:324px;left:" + (d.pixelLeft - 80) + "px;top:" + (d.pixelTop - 220) + "px;background:url(images/Plants/DoomShroom/Boom.png) no-repeat", 0, EDPZ);
                         oSym.addTask(20,
                             function(i) {
