@@ -17,7 +17,7 @@ var oPoleVaultingZombie = InheritO(OrnNoneZombies, {
             return 2
         },
         Lvl: 4,
-        SunNum: 175,
+        SunNum: 150,
 		    jinyinGif:14,
 		    ZKind:-2,
         BookHandPosition: "-30px 70%",
