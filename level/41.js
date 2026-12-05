@@ -46,7 +46,7 @@ oS.Init({
 						oSym.addTask(50, b, [2]);
 						c.onclick=null;
 					};
-					innerText(c, "给我干哪儿来了，这还是草地吗",1);
+					innerText(c, "给我干哪儿来了，这还是前院的草地吗？",1);
 					break;
 				case 2:
 						c.onclick = function() {
@@ -60,28 +60,28 @@ oS.Init({
 							oSym.addTask(50, b, [4]);
 							c.onclick=null;
 					};
-					innerText(c, "对哦，戴夫他人呢？",1);
+					innerText(c, "对哦，戴夫他怎么不见了？",1);
 					break;
 				case 4:
 						c.onclick = function() {
 							oSym.addTask(50, b, [5]);
 							c.onclick=null;
 						};
-					innerText(c, "真希望他快点回来…",1);
+					innerText(c, "真希望他快点回来。",1);
 					break;
 				case 5:
 						c.onclick = function() {
 							oSym.addTask(100, b, [6]);
 							c.onclick=null;
 						};
-					innerText(c, "这一定是个错误",1);
+					innerText(c, "这一定是个错误。",1);
 					break;
 				case 6:
 						c.onclick = function() {
 							oSym.addTask(100, b, [7]);
 							c.onclick=null;
 						};
-					innerText(c, "根本就没有这样的草坪",1);
+					innerText(c, "根本就没有这样的草坪。",1);
 					break;
 				case 7:
 			ClearChild($("DivTeach"));
