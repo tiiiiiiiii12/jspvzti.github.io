@@ -217,21 +217,94 @@ oS.Init({
 		if(oP.FlagZombies>24){
       AppearTombstones(8,9,2),oP.SetTimeoutTomZombie([oZombie,oConeheadZombie,oPeaZombie,oImp,oFootballZombie])
     }
-    switch (true){
+    switch (1) {
       case oP.FlagZombies>22:
         for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies&&($Z[i].oPrivateAct=$Z[i].PrivateAct,$Z[i].PrivateAct=function(a){
           a.oPrivateAct(a);
           oNewspaperZombie.prototype.JudgeHidden(a)
         });
+		break;
 		case oP.FlagZombies>10:
         for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>Math.ceil(oP.FlagZombies*1.5)&&oLadderZombie.prototype.getAid($Z[i],0,oP.FlagZombies*100);
     }
 	},
 	StartGameMusic: "rebeatedupnight",
 	LoadAccess: function(a) {
-	if($User.Visitor.Progress<43)return document.write("跳关好玩吗？");
+if($User.Visitor.Progress<42)return document.write("跳关好玩吗？");
+  oHypnoShroom.prototype.Tooltip="";
+  oHypnoShroom.prototype.Produce="你好，房主";
+	SetHidden($("dChapter1"),$("dChapter2"),$("dChapter3"),$("dChapter4"));
 	oAudio["Look up at the Sky"].playbackRate=Math.random()*0.7+0.7;//音乐变速
-    a(0)
+  NewImg("dDave", "images/Plants/FumeShroom/FumeShroom.gif", "left:-30px;width:400px;height:352px;top:200px", EDAll);
+	NewEle("DivTeach", "div", 0, 0, EDAll);
+		(function(d) {
+			var b = arguments.callee,
+				c = $("DivTeach");
+			switch (d) {
+				case 0:
+            innerText(c, "房主在吗？",1);
+					  PlayAudio("fume");
+						c.onclick = function() {
+							c.onclick=null;
+							oSym.addTask(50, b, [1])
+						};
+					break;
+				case 1:
+					PlayAudio("fume");
+					c.onclick = function() {
+						c.onclick=null;
+						oSym.addTask(80, b, [2])
+					};
+					innerText(c, "你应该知道戴夫失踪了吧？",1);
+					break;
+				case 2:
+					PlayAudio("fume");
+						c.onclick = function() {
+							c.onclick=null;
+							oSym.addTask(80, b, [3])
+						};
+					innerText(c, "他好像被抓走…或者被控制了。",1);
+					break;
+				case 3:
+					PlayAudio("fume");
+						c.onclick = function() {
+							c.onclick=null;
+							oSym.addTask(80, b, [4])
+					};
+					innerText(c, "我已经感觉到，",1);
+					break;
+				case 4:
+					PlayAudio("fume");
+						c.onclick = function() {
+							c.onclick=null;
+							oSym.addTask(80, b, [5])
+						};
+					innerText(c, "有一股神秘的力量已经介入。",1);
+					break;
+				case 5:
+          PlayAudio("fume");
+						c.onclick = function() {
+							c.onclick=null;
+							oSym.addTask(80, b, [6])
+						};
+					innerText(c, "那股力量很强大，祝你好运吧！",1);
+					break;
+			case 6:
+          PlayAudio("fume");
+						c.onclick = function() {
+							c.onclick=null;
+							oSym.addTask(80, b, [7])
+						};
+					innerText(c, "记得带上路灯花照明！",1);
+					break;
+				case 7:
+			c.onclick = null;
+          oSym.addTask(1,function(Left){
+            $("dDave").style.left=Left+"px";
+            (Left-=5)>-430?oSym.addTask(1,arguments.callee,[Left]):(ClearChild($("dDave")),a(0),ClearChild($("DivTeach")));
+          },[0]);
+			}
+		})(0)
 	}
 }, {
 	AZ: [
