@@ -1624,7 +1624,7 @@ oFootballZombie = InheritO(oConeheadZombie, {
   beAttackedPointL: 40,
   beAttackedPointR: 134,
   ZKind:-1,
-  AgainstDamage:1000,
+  AgainstDamage:800,
   PlayNormalballAudio: function() {
     PlayAudio("plastichit")
   },
@@ -1641,7 +1641,7 @@ if(!a.beAttacked)return;
 	  Rest&&(a.getr(a,a.WalkDirection?-120:120),a.EleBody.style.filter = "contrast(1.8)",a.FreeSetbodyTime=1,a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif],oSym.addTask(a.Ornaments*250,function(a){
 		  a.FreeSetbodyTime=0;
           a.isAttacking=0;
-		  a.Speed=(a.FreeSlowTime?a.LostPaperSpeed*0.5:a.LostPaperSpeed);
+		  a.Speed=(a.FreeSlowTime?(a.Ornaments?a.LostPaperSpeed*0.5:a.LostPaperSpeed):(a.Ornaments?a.LostPaperSpeed:a.LostPaperSpeed*2));
 		  a.OSpeed=a.LostPaperSpeed;
 		  a.isRunning=false;
 		  a.EleBody.src=a.PicArr[a.NormalGif]
@@ -3145,7 +3145,7 @@ a.Jump(a)
 					c&&(Z=CustomZombie(oConeheadZombie,b,d.PZ?10:0,!d.PZ),Z.PrivateBirth = function(b) {
         b.EleBody.style.top = (b.height) + "px";
         b.AppearDownZ(b);
-      },Z.jinyinnum=100,Z.Privatenum=25,oSym.addTask(1000,arguments.callee,[d,b,c]))
+      },Z.jinyinnum=100,Z.Privatenum=25)
 					}catch{}
 				},[d,b,c]);
                 if (d.PointZombie) return; // 如果冰车已经进入家门，则不产冰
