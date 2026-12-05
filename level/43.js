@@ -217,16 +217,15 @@ oS.Init({
 		if(oP.FlagZombies>24){
       AppearTombstones(8,9,2),oP.SetTimeoutTomZombie([oZombie,oConeheadZombie,oPeaZombie,oImp,oFootballZombie])
     }
-    switch (1) {
-      case oP.FlagZombies>22:
+	if(oP.FlagZombies>24){
         for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies&&($Z[i].oPrivateAct=$Z[i].PrivateAct,$Z[i].PrivateAct=function(a){
           a.oPrivateAct(a);
           oNewspaperZombie.prototype.JudgeHidden(a)
         });
-		break;
-		case oP.FlagZombies>10:
+	}
+	if(oP.FlagZombies>17){
         for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>Math.ceil(oP.FlagZombies*1.5)&&oLadderZombie.prototype.getAid($Z[i],0,oP.FlagZombies*100);
-    }
+	}
 	},
 	StartGameMusic: "rebeatedupnight",
 	LoadAccess: function(a) {
