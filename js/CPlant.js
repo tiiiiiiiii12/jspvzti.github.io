@@ -253,7 +253,7 @@ getLadder:function() {
         AudioArr: ["gravebusterchomp"],
         CanGrow: function(b, a, d) {
             var c = oS.ArP;
-            return c ? d > 0 && d < c.ArC[1] && (a + "_" + d in oGd.$Tombstones && !b[1]) : a + "_" + d in oGd.$Tombstones && !b[1]
+            return c ? d > 0 && d < c.ArC[1] && ((oGd.$Crater[a + "_" + d]>1||a + "_" + d in oGd.$Tombstones) && !b[1]) : (oGd.$Crater[a + "_" + d]>1||a + "_" + d in oGd.$Tombstones) && !b[1]
         },
         getShadow: function(a) {
             return "left:" + (a.width * 0.5 - 48) + "px;top:" + (a.height) + "px"
@@ -272,8 +272,8 @@ getLadder:function() {
 			CZombies.prototype.ExchangeLR(a,1)
 		},
         InitTrigger: function() {},
-        Tooltip: "把它种在墓碑上用来吞噬墓碑",
-        Produce: '墓地苔用来吃掉墓碑。<p>使用方法：<font color="#FF0000">单次使用，只对墓碑生效。</font><br>特点：<font color="#FF0000">吞噬墓碑。</font><br>精英形态：使墓碑反向，出魅惑僵尸（魅惑墓碑上可种植物）</p>他有个“老墓食”的外号',
+        Tooltip: "把它种在墓碑上用来吞噬墓碑、弹坑",
+        Produce: '墓地苔用来吃掉墓碑或弹坑<p>使用方法：<font color="#FF0000">单次使用，只对墓碑生效。</font><br>特点：<font color="#FF0000">吞噬墓碑。</font><br>精英形态：使墓碑反向，出魅惑僵尸（魅惑墓碑上可种植物）</p>他有个“老墓食”的外号',
         PrivateBirth: function(a) {
             PlayAudio("gravebusterchomp");
             oSym.addTask(420,
@@ -282,7 +282,7 @@ getLadder:function() {
                         c,
                         d,
                         f;
-                    e && (d = e.R, f = e.C, delete oGd.$Tombstones[c = d + "_" + f], ClearChild($("dTombstones" + c)),e.jinyin&&PrivateTombstones1(d,f),e.Die(), 
+                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c], ClearChild($("dTombstones" + c)),delete oGd.$Crater[c], ClearChild($(c+"_crater")),CustomSpecial(oDoomShroomd,d,f).CraterBoom=true,e.Die(), 
                           oS.StaticCard && AppearSun(Math.floor(GetX(f) + Math.random() * 41), GetY(d), 40, 0))
                 },
                 [a.id])
@@ -815,12 +815,12 @@ while (e--) {
       function(f, j, h, c, n, i, m, k, o, g) {
         var l, e = GetC(n),
           d = oZ["getZ" + c](n, i);
-        m < 1 && g[i + "_" + e] && k != e && (++m && (h = 40), k = e);
+        m < 1 && g[i + "_" + e] && k != e && (c = 50,h = 40,k = e);
         d && d.Altitude == 1 ? (d[{
           "-1": "getSnowPea",
           0: "getFreezePea",
           1: "getFreezePea"
-        } [m]](d, h, c,50), (SetStyle(j, {
+        } [m]](d, h, c), (SetStyle(j, {
           left: o + 28 + "px",
           width: "52px",
           height: "46px"
@@ -843,7 +843,7 @@ while (e--) {
         Tooltip: "一次发射2~3颗豌豆",
         Produce: '双发射手可以一次发射2~3颗豌豆<br>精英形态：攻击额外发射速度不同的豌豆，速度越快伤害越高<p>伤害：<font color="#FF0000">中等(每颗)</font><br>发射速度：<font color="#FF0000">2～3倍</font></p>双发射手很凶悍，他是在街头混大的。他不在乎任何人的看法，无论是植物还是僵尸，他打出豌豆，是为了让别人离他远点。其实呢，双发射手一直暗暗地渴望着爱情。',
 		jinyinAct:function(a){
-			a.AttTime=140;
+			a.AttTime=100;
 		},
 ChangeCallback:function(b){
 	b.BulletEle=null;
@@ -1065,7 +1065,7 @@ NormalAttack1: function(A, B, C, D) {//分裂子弹
         width: 88,
         height: 84,
         beAttackedPointR: 68,
-        SunNum: 250,
+        SunNum: 225,
         coolTime: 50,
 		Attack2:20,
 		back:0,
@@ -1110,7 +1110,7 @@ NormalAttack1: function(A, B, C, D) {//分裂子弹
 		PrivateDie:function(a){
 			oThreepeater.prototype.PrivateDie(a);
 			var P=oGd.$[a.R+"_"+(a.C+1)+"_"+1];
-			P&&P.EName=="oSniperPea"&&P.SpecialPlant&&(P.canEat=1,P.Boom=18,P.Ele.style.opacity=1,P.AttTime+=100,P.SpecialPlant=false)
+			P&&P.EName=="oSniperPea"&&P.SpecialPlant&&(P.canEat=1,P.Boom=15,P.Ele.style.opacity=1,P.AttTime+=100,P.SpecialPlant=false)
 		},
 		NormalAttack1:function(){},
 		jinyinAct:function(){},
@@ -1137,14 +1137,14 @@ NormalAttack1: function(A, B, C, D) {//分裂子弹
         beAttackedPointR: 68,
         SunNum: 200,
         coolTime: 50,
-		AttTime:460,//460+140cs
+		AttTime:360,//460+140cs
 		Boom:0,
 		Attack:300,
 		BoomAttack:1000,
         PicArr: ["images/Card/Plants/GatlingPea.png", "images/Plants/GatlingPea/0.gif", "images/Plants/GatlingPea/GatlingPea.gif", "images/Plants/PB00.gif", "images/Plants/PeaBulletHit.gif"],
         AudioArr: ["splat1", "splat2", "splat3", "plastichit", "shieldhit", "shieldhit2"],
-        Tooltip: "优先锁定场上血量最高的僵尸，每6秒对其造成300伤害，每攻击18次对下一次攻击的目标造成1000灰烬伤害",
-        Produce: '狙击手锁定场上血量最高的僵尸，隔一段时间对其造成较高伤害，每攻击18次对下一次攻击的目标造成暴击，若后一格植物为机枪射手，两者都会得到增强<br>伤害：<font color="#FF0000">高(300/1000)</font><br><font color="#FF0000">只能种在双发射手上</font><br>为什么他和机枪射手长那么像？是因为它以前是机枪射手的战友（其实现在也是）',
+        Tooltip: "优先锁定场上血量最高的僵尸，每5秒对其造成300伤害，每攻击15次对下一次攻击的目标造成1000灰烬伤害",
+        Produce: '狙击手锁定场上血量最高的僵尸，隔一段时间对其造成较高伤害，每攻击18次对下一次攻击的目标造成暴击，若后一格植物为机枪射手，两者都会得到增强<br>伤害：<font color="#FF0000">高(300/1000)</font><br><font color="#FF0000">只能种在双发射手上</font><br>机枪射手和狙击手曾是好友，他们曾一起生活、一起鬼混。<br>但是，现实给他们分出两条路，而狙击手选择了与其好友截然不同的一条，从此决定了它一生的道路。',
 		checkTarget:function(a) {
   var TargeteachR = [];
   PlayAudio("portal");
@@ -1160,7 +1160,7 @@ NormalAttack1: function(A, B, C, D) {//分裂子弹
   });
   if (!TargeteachR.length) return;		
   a.Target = TargeteachR[0];
-  var BulletImg = NewImg(0, a.Boom + 1 >= 19 ? "images/Plants/PotatoMine/PotatoMineNotReady.gif" : "images/Plants/PB00.gif", "z-index:25;"+a.Target.getShadow(a.Target), a.Target.Ele);
+  var BulletImg = NewImg(0, a.Boom + 1 >= 16 ? "images/Plants/PotatoMine/PotatoMineNotReady.gif" : "images/Plants/PB00.gif", "z-index:25;"+a.Target.getShadow(a.Target), a.Target.Ele);
   BulletImg.id = "P_" + a.id;
 },
 	PrivateDie:function(a){
@@ -1174,7 +1174,7 @@ NormalAttack:function(a){
     b = a.id;
   (!a.Target || (a.Target && (!$Z[a.Target.id] || !a.Target.beAttacked || !a.Target.PZ))) && a.checkTarget(a);
   PlayAudio("potato_mine");
-  a.Target && (++a.Boom >= 19 ? (a.Target.getExplosion(a.BoomAttack), a.Boom = 0, PlayAudio("cherrybomb"),
+  a.Target && (++a.Boom >= 16 ? (a.Target.getExplosion(a.BoomAttack), a.Boom = 0, PlayAudio("cherrybomb"),
       (!$Z[a.Target.id] || !a.Target.beAttacked)?ClearChild($("P_" + a.id)):$("P_" + a.id).src="images/Plants/PB00.gif",
       oSym.addTask(100, ClearChild, [NewImg(0, "images/Plants/PotatoMine/PotatoMine_mashed.gif", "left:" + (a.Target.ZX + 10) + "px;top:" + (a.Target.pixelTop + 20) + "px;z-index:25;", EDPZ)])) :
     a.Target.getHit0(a.Target, 300, 0), (!$Z[a.Target.id] || !a.Target.beAttacked) && ClearChild($("P_" + a.id)));
@@ -1190,7 +1190,7 @@ NormalAttack:function(a){
 			$(a.id).childNodes[1].style.filter = 'brightness(50%)';
 			oSym.addTask(1,function(c){
 				var P=oGd.$[c.R+"_"+(c.C-1)+"_"+1],d;
-				!c.SpecialPlant&&P&&P.EName=="oGatlingPea"&&(PlayAudio("wakeup"),c.canEat=0,c.Boom=18,c.Ele.style.opacity=0.5,c.AttTime-=100,c.SpecialPlant=true);
+				!c.SpecialPlant&&P&&P.EName=="oGatlingPea"&&(PlayAudio("wakeup"),c.canEat=0,c.Boom=15,c.Ele.style.opacity=0.5,c.AttTime-=100,c.SpecialPlant=true);
 				$P[c.id]&&oSym.addTask(1,arguments.callee,[c])
 			},[a])
 		},
@@ -1232,8 +1232,12 @@ NormalAttack:function(a){
 	b.PrivateBirth(b)
   },
         PrivateDie: function(a) {
+			let alive;
             a.BulletEle.length = 0;
-			if(a.jinyin){
+			for (i=1;i<=oS.C;i++){
+				oGd.$[a.R+"_"+i+"_"+1]&&oGd.$[a.R+"_"+i+"_"+1].EName==a.EName&&oGd.$[a.R+"_"+i+"_"+1].jinyin&&(alive=true);
+			}
+			if(a.jinyin&&!alive){
 				$P[a.leftPlantid]&&($P[a.leftPlantid].Ele.style.opacity=0.7);
 				$P[a.rightPlantid]&&($P[a.rightPlantid].Ele.style.opacity=0.7);
 				oSym.addTask(2000,function(a){
@@ -1710,7 +1714,7 @@ NormalAttack:function(a){
             var c = this,
                 d = $(c.id).childNodes[1];
             !(b % 3) ? (c.HP -= a) < 1 ? (c.Die(),c.jinyin&&CustomSpecial(oNutBowling,c.R,c.C)) : c.HP < 1334 ? c.HurtStatus < 2 && (c.HurtStatus = 2, d.src = "images/Plants/WallNut/Wallnut_cracked2.gif") : c.HP < 2667 && c.HurtStatus < 1 && (c.HurtStatus = 1, d.src = "images/Plants/WallNut/Wallnut_cracked1.gif"): (c.Die(),c.jinyin&&CustomSpecial(oNutBowling,c.R,c.C));
-            b!=3&&e.getHit1(e,15);
+            b!=3&&e.getHit1(e,12);
         }
     }),
     oNutBowling = InheritO(CPlants, {
@@ -1858,6 +1862,7 @@ NormalAttack:function(a){
                         e,
                         k;
                     PlayAudio("cherrybomb");
+					t.getHit0(t,2000,0);
                     do {
                         k = (e = oZ.getArZ(u, r, j)).length;
                         while (k--) {
@@ -1888,8 +1893,7 @@ NormalAttack:function(a){
                 }
             })(a, oS.W, a.AttackedLX, a.AttackedRX, $(a.id))
         }
-    }),
-    oTallNut = InheritO(oWallNut, {
+    }),oTallNut = InheritO(oWallNut, {
         EName: "oTallNut",
         CName: "高坚果",
         width: 83,
@@ -1909,6 +1913,12 @@ NormalAttack:function(a){
         },
         Stature: 1,
         jinyinAct:function(a){
+oSym.addTask(0,function(a){
+let B=a.EleBody;
+		const c=(B.style.filter||"").replace(/brightness\([^)]+\)\s*/g,"").trim();
+		const k=1/.75+.65;
+		B.style.filter=`${c} brightness(${k})`.trim();
+},[a]);
     for (let i = 1; i <= oS.C; i++) {
       var b = oGd.$[a.R + "_" + i + "_" + 1];
       $P[a.id]&& b && (b.getHurt == CPlants.prototype.getHurt && (b.getHurt = function(h, c, b) {
@@ -2058,6 +2068,14 @@ NormalAttack:function(a){
 				left:c.pixelLeft + "px",
 				top: c.pixelTop + "px"
 			})
+		},
+		jinyinAct:function(a){
+			oSym.addTask(0,function(a){
+let B=a.EleBody;
+		const c=(B.style.filter||"").replace(/brightness\([^)]+\)\s*/g,"").trim();
+		const k=1/.75+.65;
+		B.style.filter=`${c} brightness(${k})`.trim();
+},[a]);
 		},
         BirthStyle: function(c, d, b, a) {
             b.childNodes[1].src = "images/Plants/PumpkinHead/PumpkinHead1.gif";
@@ -2236,6 +2254,7 @@ NormalAttack:function(a){
     })(a, oS.W, a.AttackedLX, a.AttackedRX, a.R, $(a.id));
 	oSym.addTask(a.LiveTime,function(a){
 		a.NormalAttack=a.NormalAttack1;
+		a.Attack*=5;
 		a.EleBody.style.opacity = 0.5;
 	},[a])
 	},
@@ -2245,7 +2264,7 @@ NormalAttack:function(a){
 			b=a.length;
 	while(b--){
 		var c = a[b];
-		c&&((c.EName=="oZomboni"||c.EName=="oCatapultZombie")?c.flatTire():(c.flatTire(),c.getHit2(c,this.Attack, 0)))
+		c&&((c.EName=="oZomboni"||c.EName=="oCatapultZombie")?c.flatTire():(c.flatTire(),c.getHit2(c,this.Attack, 0)),$P[d.id]&&d.Die())
 	}
 	},
 	NormalAttack: function() {
@@ -2296,7 +2315,7 @@ NormalAttack:function(a){
 	while(b--){
 		c = d[b];
 		num&&c.getr(c,a.rpx);
-		SpecialAttack&&c.getWeed(c,1000);
+		SpecialAttack&&c.getWeed(c,1500);
 		c.getHit2(c,a.Attack);
 	}
   },
@@ -2405,6 +2424,7 @@ NormalAttack:function(a){
                 [b - 100, c + 160, 0]
             ]
         },
+		jinyinAct:oPumpkinHead.prototype.jinyinAct,
         TriggerCheck: function(h, g, e) {
             var c = h.ZX,
                 b = this.id,
@@ -2575,6 +2595,7 @@ jinyinAttackGif2: 8,
 		night:true,
         SleepGif: 3,
 		Attack:25,
+		jinyinAct:oPumpkinHead.prototype.jinyinAct,
         PicArr: ["images/Card/Plants/FumeShroom.png", "images/Plants/FumeShroom/0.gif", "images/Plants/FumeShroom/FumeShroom.gif", "images/Plants/FumeShroom/FumeShroomSleep.gif", "images/Plants/FumeShroom/FumeShroomAttack.gif", "images/Plants/FumeShroom/FumeShroomBullet.gif"],
         AudioArr: ["fume"],
         Tooltip: "喷射可以穿过门板的气液",
@@ -2913,7 +2934,7 @@ NewEle("oAttack_" + c.id, "div",
         width: 57,
         height: 81,
         beAttackedPointR: 37,
-        SunNum: 225,
+        SunNum: 125,
         Cry: 0,
         ArZ: [],
         Attacking: 0,
@@ -3238,7 +3259,7 @@ NormalAttack2: function() {
         SunNum: 125,
         PicArr: ["images/Card/Plants/DoomShroom.png", "images/Plants/DoomShroom/0.gif", "images/Plants/DoomShroom/DoomShroom.gif", "images/Plants/DoomShroom/Sleep.gif", "images/Plants/DoomShroom/BeginBoom.gif", "images/Plants/DoomShroom/crater10.png", "images/Plants/DoomShroom/crater11.png", "images/Plants/DoomShroom/crater20.png", "images/Plants/DoomShroom/crater21.png", "images/Plants/DoomShroom/crater30.png", "images/Plants/DoomShroom/crater31.png", "images/Plants/DoomShroom/Boom.png"],
         Tooltip: "造成大规模的伤害, 但会在原地留下一个坑, 坑中无法种植物",
-        Produce: '毁灭菇可以摧毁大范围的僵尸，并留下一个不能种植物的大弹坑。<p>伤害：<font color="#FF0000">极高(2700)</font><br>范围：<font color="#FF0000">大范围内的所有僵尸</font><br>用法：<font color="#FF0000">单独使用，立即生效</font><br>特点：<font color="#FF0000">留下一个弹坑<br>白天睡觉</font></p>“我赐僵尸下地狱”',
+        Produce: '毁灭菇可以摧毁大范围的僵尸，并留下一个不能种植物的大弹坑，弹坑消失后产生二次爆炸<p>伤害：<font color="#FF0000">极高(2700)</font><br>范围：<font color="#FF0000">大范围内的所有僵尸</font><br>用法：<font color="#FF0000">单独使用，立即生效</font><br>特点：<font color="#FF0000">留下一个弹坑<br>白天睡觉</font></p>“我赐僵尸下地狱”',
         InitTrigger: function() {},
         AudioArr: ["doomshroom"],
         BirthStyle: function(c, d, b, a) {
@@ -3257,7 +3278,7 @@ NormalAttack2: function() {
             a.NormalAttack(b)
         },
         NormalAttack: function(a) {
-            oSym.addTask(100,
+            oSym.addTask(a.CraterBoom?0:100,
                 function(c) {
                     var d = $P[c],
                         q = c + "_Boom";
@@ -3277,7 +3298,7 @@ NormalAttack2: function() {
                         do {
                             k = (e = oZ.getArZ(n, m, h)).length;
                             while (k--) {
-                                e[k].getExplosion(2700)
+                                e[k].getExplosion(d.CraterBoom?1600:2700)
                             }		
 						for (i=d.C-5;i<=d.C+5;i++){
 							if(oGd.$Ladder[h+"_"+i]) delete oGd.$Ladder[h+"_"+i];
@@ -3287,7 +3308,6 @@ NormalAttack2: function() {
                         d.Die();
                         (o = j[r + "_" + 0]) && o.Die();
                         (o = j[r + "_" + 2]) && o.Die();
-                        oGd.$Crater[r] = 2;
                         NewEle(q, "div", "position:absolute;overflow:hidden;z-index:" + (d.zIndex + 2) + ";width:283px;height:324px;left:" + (d.pixelLeft - 80) + "px;top:" + (d.pixelTop - 220) + "px;background:url(images/Plants/DoomShroom/Boom.png) no-repeat", 0, EDPZ);
                         oSym.addTask(20,
                             function(i) {
@@ -3308,7 +3328,7 @@ NormalAttack2: function() {
                             ], 0,
                             function(i, p) {
                                 ClearChild($(i));
-                                d.setCrater(c + "_crater", l, b, d.pixelLeft + 3, d.pixelTop + 50)
+                                !d.CraterBoom&&d.setCrater(r + "_crater", l, b, d.pixelLeft + 3, d.pixelTop + 50)
                             })
                     }
                 },
@@ -3316,6 +3336,8 @@ NormalAttack2: function() {
         },
         setCrater: function(f, b, d, e, c) {
             var a;
+			oGd.$Crater[b+"_"+d] = 3;
+			if($(f)){
             switch (oGd.$LF[b]) {
                 case 1:
                     a = NewEle(f, "div", "position:absolute;z-index:" + (3 * b - 1) + ";overflow:hidden;background:url(images/Plants/DoomShroom/crater1" + oS.DKind + ".png) no-repeat;width:90px;height:61px;left:" + (e || (GetX(d) - 45)) + "px;top:" + (c || (GetY(b) - 30)) + "px", 0, EDPZ);
@@ -3325,14 +3347,15 @@ NormalAttack2: function() {
                     break;
                 default:
             }
-            oSym.addTask(9000,
+            oSym.addTask(6000,
                 function(g) {
                     var h = b + "_" + d;
                     g.style.backgroundPosition = "100% 0";
-                    oGd.$Crater[h] = 1;
-                    oSym.addTask(9000,
+                    oGd.$Crater[h] = 2;
+                    oSym.addTask(6000,
                         function(i, j) {
                             ClearChild(i);
+							CustomSpecial(oDoomShroom,b,d).CraterBoom=true;
                             delete oGd.$Crater[j]
                         },
                         [g, h])
@@ -3348,15 +3371,15 @@ NormalAttack2: function() {
         beAttackedPointL: 15,
         beAttackedPointR: 80,
         coolTime: 30,
-        SunNum: 75,
+        SunNum: 25,
         BookHandBack: 4,
         GetDY: function(b, c, a) {
             return 5
         },
         NormalGif: 1,
         PicArr: ["images/Card/Plants/TangleKlep.png", "images/Plants/TangleKlep/0.gif", "images/Plants/TangleKlep/Float.gif", "images/Plants/TangleKlep/Grab.png", "images/interface/splash.png"],
-        Tooltip: "可以将僵尸拉入水底的水生植物",
-        Produce: '缠绕水草是一种可以把接近他的僵尸拉进水中的水生植物。<br>精英形态：无限拉僵尸下水，但10秒后自动死亡<p>伤害：<font color="#FF0000">极高</font><br>用法：<font color="#FF0000">单独使用，接触后生效</font><br>特点：<font color="#FF0000">必须种在水中</font></p>“我是完全隐形的，”缠绕水草自己想，“我就藏在水面下，没人会看到我。”他的朋友告诉他，他们可以清楚地看到他。不过，缠绕水草似乎不想改变自己的看法。',
+        Tooltip: "可以将一定范围僵尸全部拉入水底的水生植物",
+        Produce: '缠绕水草是一种可以把接近他的范围内僵尸拉进水中的水生植物。<br>精英形态：无限拉僵尸下水，但8秒后自动死亡<p>伤害：<font color="#FF0000">极高</font><br>用法：<font color="#FF0000">单独使用，接触后生效</font><br>特点：<font color="#FF0000">必须种在水中</font></p>“我是完全隐形的，”缠绕水草自己想，“我就藏在水面下，没人会看到我。”他的朋友告诉他，他们可以清楚地看到他。不过，缠绕水草似乎不想改变自己的看法。',
         CanGrow: function(c, b, d) {
             var a = b + "_" + d,
                 ArP = oS.ArP;
@@ -3383,7 +3406,7 @@ NormalAttack2: function() {
         },
 		jinyinAct:function(a){
 			$(a.id).style.opacity=0.5;
-			oSym.addTask(1000,function(a){
+			oSym.addTask(800,function(a){
 				$P[a.id]&&a.Die()
 			},[a])
 		},
@@ -3392,7 +3415,7 @@ NormalAttack2: function() {
             b == 3 ? (c.HP -= a) < 1 && c.Die() : (c.canTrigger = 0, c.NormalAttack(c, d))
         },
         TriggerCheck: function(b, a) {
-            !this.FreeFreezeTime&&b.AttackedLX < GetX(9) && b.Altitude < 3 && b.beAttacked && (this.canTrigger = 0, this.NormalAttack(this, b))
+            !this.FreeFreezeTime&&b.AttackedLX < GetX(9) && b.Altitude < 3 && b.beAttacked && (this.NormalAttack(this, b))
         },
         NormalAttack: function(a, b) {
             a.getHurt = function() {};
@@ -3432,10 +3455,10 @@ NormalAttack2: function() {
                             ["-679px 0", 9, -1]
                         ], 0,
                         function(i, j) {
-                            ClearChild($(i))
+                            ClearChild($(i));
+							g.jinyin?g.canTrigger=1:$P[g.id]&&g.Die()
                         });
                     h.DisappearDie();
-                    g.jinyin?g.canTrigger=1:g.Die()
                 },
                 [a, b])
         }
@@ -3480,7 +3503,7 @@ NormalAttack2: function() {
             return "left:0:top:0;display:none"
         },
         Tooltip: "发射短距离孢子的水生植物",
-        Produce: '海蘑菇，能够发射短程孢子的水生植物。<br>精英形态：种下若未睡觉则减少冷却，同时生成小喷菇卡牌，若被唤醒也可触发<br>射程：<font color="#FF0000">中<br>必须种在水上，白天睡觉</font><br>与活通透的小喷菇不同，她很自卑、很抑郁，对于生活中的任何事——包括日常起居，她找不到理由去做。为什么植物要打源源不断的僵尸？为什么自己只能待在泳池？为什么心念着海……她把这些问题吞在肚子里<br><font color="green">或许，她可能心念的不是大海，而是一个没有争斗、自由自在的地方吧…</font>'//Sayori……ಠ_ಠ
+        Produce: '海蘑菇，能够发射短程孢子的水生植物。<br>精英形态：种下若未睡觉则减少冷却，同时生成小喷菇卡牌，若被唤醒也可触发<br>射程：<font color="#FF0000">中<br>必须种在水上，白天睡觉</font><br>与活通透的小喷菇不同，她很自卑、很抑郁，对于生活中的任何事——包括日常起居，她找不到理由去做。为什么植物要打源源不断的僵尸？为什么自己只能待在泳池？为什么心念着海?……她把这些问题吞在肚子里<br><font color="green">或许，她可能心念的并不是大海吧</font>'//Sayori……ಠ_ಠ
     }),
     oPlantern = InheritO(CPlants, {
         EName: "oPlantern",
