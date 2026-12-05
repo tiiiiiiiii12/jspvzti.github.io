@@ -72,26 +72,26 @@ a.Boom(a);
         a.ChangeR(a);
         if (a.HP >= a.lastHP3) {
 		try{
-          oP.SetTimeoutAirdropZombie(8,9,3,[oZombie, oPeaZombie, oConeheadZombie,oPoleVaultingZombie,oBucketheadZombie],!a.PZ);
+          oP.SetTimeoutAirdropZombie(GetC(a.ZX),GetC(a.ZX),3,[oZombie, oPeaZombie, oConeheadZombie,oPoleVaultingZombie,oBucketheadZombie],!a.PZ);
 		  oP.SetTimeoutTomZombie([oZombie,oPeaZombie]);
 		}catch{};
         } else if (a.HP >= a.lastHP2) {
           try{
-          oP.SetTimeoutAirdropZombie(8,9,5,[oZombie, oPeaZombie,oFootballZombie,oScreenDoorZombie,oConeheadZombie,oDancingZombie,oPoleVaultingZombie,oNewspaperZombie], !a.PZ);
+          oP.SetTimeoutAirdropZombie(GetC(a.ZX),GetC(a.ZX),5,[oZombie, oPeaZombie,oFootballZombie,oScreenDoorZombie,oConeheadZombie,oDancingZombie,oPoleVaultingZombie,oNewspaperZombie], !a.PZ);
           oP.SetTimeoutTomZombie([oZombie, oPeaZombie, oConeheadZombie]);
-		  AppearTombstones(8, 9, 1);
+		  a.PZ?AppearTombstones(8, 9, 1):PrivateTombstones1(Math.floor(Math.random()*oS.R+1),Math.floor(Math.random()*3+1));
 			}catch{};
 } else if (a.HP >= a.lastHP) {
           try{
-          oP.SetTimeoutAirdropZombie(7,9,7,[oGatlingPeaZombie,oCatapultZombie,oJackinTheBoxZombie,oBucketheadZombie,oLadderZombie,oDancingZombie,oPoleVaultingZombie,oFootballZombie,oNewspaperZombie,oSquashZombie],!a.PZ);
+          oP.SetTimeoutAirdropZombie(GetC(a.ZX)-1,GetC(a.ZX)+1,7,[oGatlingPeaZombie,oCatapultZombie,oJackinTheBoxZombie,oBucketheadZombie,oLadderZombie,oDancingZombie,oPoleVaultingZombie,oFootballZombie,oNewspaperZombie,oSquashZombie],!a.PZ);
           oP.SetTimeoutTomZombie([oZombie, oBucketheadZombie, oConeheadZombie,oScreenDoorZombie]);
-		  AppearTombstones(8, 9, 1);
+		  a.PZ?AppearTombstones(7, 9, 1):PrivateTombstones1(Math.floor(Math.random()*oS.R+1),Math.floor(Math.random()*3+1));
 			}catch{};
 }else {
           try{
-          oP.SetTimeoutAirdropZombie(6,9,10,[oCatapultZombie,oLadderZombie,oFootballZombie, oZomboni, oGargantuar, oTallNutZombie,oGatlingPeaZombie,oJalapenoZombie,oSquashZombie],!a.PZ);
+          oP.SetTimeoutAirdropZombie(GetC(a.ZX)-2,GetC(a.ZX)+2,10,[oCatapultZombie,oLadderZombie,oFootballZombie, oGargantuar, oTallNutZombie,oGatlingPeaZombie,oJalapenoZombie,oSquashZombie],!a.PZ);
           oP.SetTimeoutTomZombie([oZombie,oFootballZombie,oScreenDoorZombie,oBucketheadZombie]);
-		  AppearTombstones(6, 9, 2);
+		  a.PZ?AppearTombstones(6, 9, 2):PrivateTombstones1(Math.floor(Math.random()*oS.R+1),Math.floor(Math.random()*3+1));
 			}catch{};
         }
 		$Z[a.id]&&oSym.addTask(1500 + (a.HP * 0.01),arguments.callee,[a])
@@ -102,7 +102,7 @@ a.Boom(a);
 name:"The world",
 tip:"使场上植物被冻结,持续5秒",
 func:function(a){
-for (u in $P) e = $P[u], e && e.getFreeze(e,u,500);
+for (u in $P) e = $P[u], e&&a.PZ&& e.getFreeze(e,u,500);
 for (i in $Z) Z = $Z[i], Z&&(Z.PZ!=a.PZ)&&Z.ZX<oS.W&&Z.ZX>100&&Z.getFreeze(Z,i,500)
 }
 },
@@ -111,9 +111,9 @@ name:"坚果屏障",
 tip:"召唤坚果障碍",
 func:function(a){
 for (i=1;i<=oS.R;i++){
-	CustomZombie(oNutZombie,i,Math.floor(Math.random()*5+5),!a.PZ);
-	CustomZombie(oNutZombie,i,Math.floor(Math.random()*5+5),!a.PZ);
-	a.HP<=a.lastHP&&CustomZombie(oNutZombie,i,Math.floor(Math.random()*5+5),!a.PZ);
+	CustomZombie(oNutZombie,i,Math.floor(Math.random()*5+3),!a.PZ);
+	CustomZombie(oNutZombie,i,Math.floor(Math.random()*5+3),!a.PZ);
+	a.HP<=a.lastHP&&CustomZombie(oNutZombie,i,Math.floor(Math.random()*5+3),!a.PZ);
 }
 }
 },
@@ -168,7 +168,7 @@ func:function(a) {
         var Kind = 3,
 			Z = oZ[a.PZ?"getHZ1":"getZ0"](n,i),
           d;
-		Z && Z.Altitude == 1 && (Z.getHit0(Z,50,0));
+		Z && Z.Altitude == 1 && (Z.getHit0(Z,100,0));
         while (Kind--) {
           (d = oGd.$[i + "_" + e + "_" + Kind]) && a.PZ&&(d.canEat) && (d.Stature >= 0) && (d.EName != "oBrains") && (d.AttackedLX < n) && (d.AttackedRX > n) && (d.getHurt(a, 3, 100))
         }
