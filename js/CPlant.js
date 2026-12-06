@@ -282,7 +282,7 @@ getLadder:function() {
                         c,
                         d,
                         f;
-                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c], ClearChild($("dTombstones" + c)),delete oGd.$Crater[c], ClearChild($(c+"_crater")),e.Die(),CustomSpecial(oDoomShroom,d,f).CraterBoom=true,
+                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c],ClearChild($("dTombstones" + c)),e.Die(),oGd.$Crater[c]&&(delete oGd.$Crater[c],ClearChild($(c+"_crater")),CustomSpecial(oDoomShroom,d,f).CraterBoom=true),
                           oS.StaticCard && AppearSun(Math.floor(GetX(f) + Math.random() * 41), GetY(d), 40, 0))
                 },
                 [a.id])
