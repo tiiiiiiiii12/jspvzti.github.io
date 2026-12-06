@@ -1893,7 +1893,8 @@ NormalAttack:function(a){
                 }
             })(a, oS.W, a.AttackedLX, a.AttackedRX, $(a.id))
         }
-    }),oTallNut = InheritO(oWallNut, {
+    }),
+	oTallNut = InheritO(oWallNut, {
         EName: "oTallNut",
         CName: "高坚果",
         width: 83,
@@ -2262,7 +2263,7 @@ let B=a.EleBody;
 		var d=this;
 		var a=oZ.getArZ(d.AttackedLX-40,d.AttackedRX+40,d.R),
 			b=a.length;
-		b&&CustomSpecial(oSpikerockShadow,d.R,d.C);//别问我为什么不用d.Die()，问就是会崩溃
+	b&&CustomSpecial(oSpikerockShadow,d.R,d.C);//别问我为什么不用d.Die()，问就是会崩溃
 	while(b--){
 		var c = a[b];
 		c&&((c.EName=="oZomboni"||c.EName=="oCatapultZombie")?c.flatTire():(c.flatTire(),c.getHit2(c,this.Attack, 0)))
@@ -2296,7 +2297,7 @@ let B=a.EleBody;
 	},
 		PrivateBirth:function(a){
 			if(!$P[a.id])return;
-			CustomSpecial(oSpikerockShadow,a.R,a.C);
+			!oGd.$[a.R+"_"+a.C+"_"+5]&&CustomSpecial(oSpikerockShadow,a.R,a.C);
 			oSym.addTask(3500,arguments.callee,[a])
 		},
 		jinyinAct:function(){},
