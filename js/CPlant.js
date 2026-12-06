@@ -814,7 +814,7 @@ while (e--) {
     oSym.addTask(1,
       function(f, j, h, c, n, i, m, k, o, g) {
         var l, e = GetC(n),
-          d = oZ["getZ" + c](n, i);
+          d = oZ["getZ" + a.PeaDire](n, i);
         m < 1 && g[i + "_" + e] && k != e && (c = 50,h = 40,k = e);
         d && d.Altitude == 1 ? (d[{
           "-1": "getSnowPea",
