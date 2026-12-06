@@ -282,7 +282,7 @@ getLadder:function() {
                         c,
                         d,
                         f;
-                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c], ClearChild($("dTombstones" + c)),delete oGd.$Crater[c], ClearChild($(c+"_crater")),CustomSpecial(oDoomShroom,d,f).CraterBoom=true,e.Die(), 
+                    e && (d = e.R, f = e.C,oGd.$Tombstones[c = d + "_" + f]&&e.jinyin&&PrivateTombstones1(d,f),delete oGd.$Tombstones[c], ClearChild($("dTombstones" + c)),delete oGd.$Crater[c], ClearChild($(c+"_crater")),e.Die(),CustomSpecial(oDoomShroom,d,f).CraterBoom=true,
                           oS.StaticCard && AppearSun(Math.floor(GetX(f) + Math.random() * 41), GetY(d), 40, 0))
                 },
                 [a.id])
@@ -3266,58 +3266,59 @@ NormalAttack2: function() {
         AudioArr: ["doomshroom"],
 		jinyinAct:function(){},
         BirthStyle: function(c, d, b, a) {
-            oS.DKind ? (c.Sleep = 1, b.childNodes[1].src = c.PicArr[c.SleepGif]) : (c.Sleep = 0, c.getHurt = function() {},
-                b.childNodes[1].src = "images/Plants/DoomShroom/BeginBoom.gif", c.NormalAttack(d));
-            EditEle(b, {
+			EditEle(b, {
                     id: d
                 },
-                a, EDPZ)
+                a, EDPZ);
+            oS.DKind ? (c.Sleep = 1, b.childNodes[1].src = c.PicArr[c.SleepGif]) : c.WakeUP(c);
         },
         WakeUP: function(a) {
             var b = a.id;
             a.Sleep = 0;
             a.getHurt = function() {};
             $(b).childNodes[1].src = "images/Plants/DoomShroom/BeginBoom.gif";
-            a.NormalAttack(b)
+			oSym.addTask(0,function(a){
+            a.NormalAttack(a)
+			},[a]);
         },
         NormalAttack: function(a) {
-            oSym.addTask(this.CraterBoom?0:100,
+            oSym.addTask(a.CraterBoom?0:100,
                 function(c) {
-                    var d = $P[c],
-                        q = c + "_Boom";
+                    var d = $P[c.id],
+                        q = c.id + "_Boom";
                     if (d) {
-                        var g = $(c),
-                            l = d.R,
+                        var g = $(c.id),
+                            l = c.R,
                             h = l > 3 ? l - 2 : 1,
                             f = Math.min(oS.R, l + 2),
-                            n = d.pixelLeft - 360,
-                            m = d.pixelRight + 360,
+                            n = c.pixelLeft - 360,
+                            m = c.pixelRight + 360,
                             e,
                             k,
-                            b = GetC(d.AttackedLX),
+                            b = GetC(c.AttackedLX),
                             o,
                             r = l + "_" + b,
                             j = oGd.$;
                         do {
                             k = (e = oZ.getArZ(n, m, h)).length;
                             while (k--) {
-                                e[k].getExplosion(d.CraterBoom?1600:2700)
+                                e[k].getExplosion(c.CraterBoom?1600:2700)
                             }		
-						for (i=d.C-5;i<=d.C+5;i++){
+						for (i=c.C-5;i<=c.C+5;i++){
 							if(oGd.$Ladder[h+"_"+i]) delete oGd.$Ladder[h+"_"+i];
 						}
                         } while (h++ < f);
                         PlayAudio("doomshroom");
                         (o = j[r + "_" + 0]) && o.Die();
                         (o = j[r + "_" + 2]) && o.Die();
-						d.Die();
-                        NewEle(q, "div", "position:absolute;overflow:hidden;z-index:" + (d.zIndex + 2) + ";width:283px;height:324px;left:" + (d.pixelLeft - 80) + "px;top:" + (d.pixelTop - 220) + "px;background:url(images/Plants/DoomShroom/Boom.png) no-repeat", 0, EDPZ);
+						c.Die();
+                        NewEle(q, "div", "position:absolute;overflow:hidden;z-index:" + (c.zIndex + 2) + ";width:283px;height:324px;left:" + (c.pixelLeft - 80) + "px;top:" + (c.pixelTop - 220) + "px;background:url(images/Plants/DoomShroom/Boom.png) no-repeat", 0, EDPZ);
                         oSym.addTask(20,
                             function(i) {
                                 ClearChild(i)
                             },
                             [NewEle(q, "div", "position:absolute;z-index:20;width:900px;height:600px;left:0;top:0;background:#FFF;*filter:alpha(opacity=50);opacity:.5", 0, EDPZ)]);
-                        ImgSpriter(q, c, [
+                        ImgSpriter(q, c.id, [
                                 ["0 0", 10, 1],
                                 ["-283px 0", 10, 2],
                                 ["-566px 0", 10, 3],
@@ -3331,11 +3332,10 @@ NormalAttack2: function() {
                             ], 0,
                             function(i, p) {
                                 ClearChild($(i));
-                                !d.CraterBoom&&d.setCrater(r + "_crater", l, b, d.pixelLeft + 3, d.pixelTop + 50)
+                                !c.CraterBoom&&c.setCrater(r + "_crater", l, b, c.pixelLeft + 3, c.pixelTop + 50)
                             })
                     }
-                },
-                [a])
+                },[a])
         },
         setCrater: function(f, b, d, e, c) {
             var a;
