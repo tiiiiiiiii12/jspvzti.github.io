@@ -2231,7 +2231,7 @@ SelectModal = function(g) {
 	AllAudioStop();
 	PausedAudioArr = [];
 	g == undefined && (g = $User.Visitor.Progress);
-	if (g > 43) {
+	if (g > 44) {
 		alert("本关卡暂未开放！");
 		SelectModal(0);
 		return
