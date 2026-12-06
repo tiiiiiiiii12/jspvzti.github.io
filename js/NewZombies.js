@@ -256,7 +256,7 @@ var oGargantuar = InheritO(oZombie, {
           k && k.jinyin&&(k.num >= 50?ClearChild($(k.Ele.FumeDoor)):(k.HitAttack*=2,k.flycd*=0.5,k.Speed*=2.5,k.OSpeed*=2.5,PlayAudio("blover")));
           oSym.addTask(100, function(k) {
             CustomZombie(oImp, k.R, AC, k.PZ ? 0 : 1);
-            k && (k.num>=50) && (k.throwImpnum == 1) && oP.SetTimeoutAirdropZombie(5, 9, 5, k.zl, !k.PZ)
+            k && (k.num>=50) && oP.SetTimeoutAirdropZombie(5, 9, 5, k.zl, !k.PZ)
           }, [k]);
           var j = CZombies.prototype;
           k.ChkActs = !k.WalkDirection ? j.ChkActs : j.ChkActs1;
