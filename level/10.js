@@ -119,7 +119,7 @@ oS.Init({
 			k = i.prototype,
 			d = g.DID,
 			e, h = oGd.$LF[f];
-		k.CanGrow(l, f, a) && function() {
+		k.CanGrow(l, f, a) ? function() {
 			PlayAudio(h != 2 ? "plant" + Math.floor(1 + Math.random() * 2) : "plant_water");
 			(new i).Birth(c, b, f, a, l);
 			oSym.addTask(20, SetNone, [SetStyle($("imgGrowSoil"), {
@@ -146,5 +146,4 @@ oS.Init({
 			left: "100px"
 		})
 	}
-
 });
