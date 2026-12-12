@@ -106,7 +106,7 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 		[oImp, 2, 1],
     [oConeheadZombie, 1, 1],
     [oNewspaperZombie, 1, 5],
-    [oGargantuar, 1, 5,[10,20,30]],
+    [oGargantuar, 1, 30,[10,20,30]],
     [oPoleVaultingZombie, 1, 4],
     [oPeaZombie, 1, 1],
 	  [oPogoZombie, 1, 4]
