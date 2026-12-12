@@ -33,7 +33,8 @@ oS.Init({
 	StartGameMusic: "rebeatedupnight",
 	LoadAccess: function(a) {
 if($User.Visitor.Progress<43)return document.write("跳关好玩吗？");
-  CheckEditZombie();
+  cPoleVaultingZombie=oPoleVaultingZombie;
+  oPoleVaultingZombie=oPoleVaultingZombie_5;
   oHypnoShroom.prototype.Tooltip="";
   oHypnoShroom.prototype.Produce="你好，房主";
 	SetHidden($("dChapter1"),$("dChapter2"),$("dChapter3"),$("dChapter4"));
