@@ -1635,7 +1635,8 @@ var c;
   A)).cloneNode(false))).className = "Tom2";
 	}
  },	
-CheckEditZombie=function(s){
+CheckEditZombie=function(){
+	var s=$User.Visitor.Progress;
 	if(s>42){
 		cPoleVaultingZombie=oPoleVaultingZombie;
 	var oPoleVaultingZombie = InheritO(OrnNoneZombies, {
