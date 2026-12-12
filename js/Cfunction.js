@@ -1636,7 +1636,7 @@ var c;
 	}
  },	
 CheckEditZombie=function(){
-	var s=$User.Visitor.Progress;
+	let s=$User.Visitor.Progress;
 	if(s>42){
 		cPoleVaultingZombie=oPoleVaultingZombie;
 	var oPoleVaultingZombie = InheritO(OrnNoneZombies, {
