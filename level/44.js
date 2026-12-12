@@ -30,10 +30,17 @@ oS.Init({
       }catch{}
     }
 	if(oP.FlagZombies>24){
-        for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies&&($Z[i].oPrivateAct=$Z[i].PrivateAct,$Z[i].PrivateAct=function(a){
+        for (i in $Z) {
+		if($Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies){
+		$Z[i].oPrivateAct=$Z[i].PrivateAct;
+		$Z[i].PrivateAct=function(a){
+		try{
           a.oPrivateAct(a);
           oNewspaperZombie.prototype.JudgeHidden(a)
-        });
+		}catch{}
+        }
+		}
+		}
 	}
 	if(oP.FlagZombies>12){
         for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>Math.ceil(oP.FlagZombies*1.5)&&oLadderZombie.prototype.getAid($Z[i],0,oP.FlagZombies*100);
