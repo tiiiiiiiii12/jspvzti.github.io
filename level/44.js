@@ -1,4 +1,3 @@
-CheckEditZombie();
 oS.Init({
 	PName: [oPeashooter, oSunFlower, oCherryBomb, oWallNut, oPotatoMine, oSnowPea, oChomper, oRepeater, oPuffShroom, oSunShroom, oFumeShroom, oGraveBuster, oScaredyShroom, oIceShroom, oDoomShroom, oLilyPad, oSquash, oThreepeater, oTangleKelp, oJalapeno, oSpikeweed, oTorchwood, oTallNut, oSeaShroom, oPlantern, oCactus, oBlover, oSplitPea, oStarfruit,oPumpkinHead,oGarlic,oUmbrellaLeaf,oCoffeeBean,oCabbage,oMelonPult],
 	ZName: [oZombie, oZombie2, oZombie3, oImp,oGargantuar,oConeheadZombie,oNewspaperZombie,oPoleVaultingZombie,oPeaZombie,oPogoZombie],
@@ -51,6 +50,14 @@ oS.Init({
 	LoadAccess: function(a) {
 if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 	oAudio["Look up at the Sky"].playbackRate=Math.random()*0.7+0.7;//音乐变速
+  cPoleVaultingZombie=oPoleVaultingZombie;
+  oPoleVaultingZombie=oPoleVaultingZombie_5;
+  cNewspaperZombie=oNewspaperZombie;
+  oNewspaperZombie=oNewspaperZombie_5;
+  cPogoZombie=oPogoZombie;
+  oPogoZombie=oPogoZombie_5;
+  cGargantuar=oGargantuar;
+  oGargantuar=oGargantuar_5;
 	NewEle("DivTeach", "div", 0, 0, EDAll);
 		(function(d) {
 			var b = arguments.callee,
