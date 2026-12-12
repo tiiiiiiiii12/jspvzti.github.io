@@ -42,7 +42,7 @@ oS.Init({
 	StartGameMusic: "rebeatedupnight",
 	LoadAccess: function(a) {
 if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
-	CheckEditZombie(oS.LevelEName);
+	CheckEditZombie(oS.LvlEName);
 	oAudio["Look up at the Sky"].playbackRate=Math.random()*0.7+0.7;//音乐变速
 	NewEle("DivTeach", "div", 0, 0, EDAll);
 		(function(d) {
