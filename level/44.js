@@ -122,6 +122,7 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 			onclick: function() {
 				PlayAudio("winmusic");
 				SetHidden($("PointerUD"));
+				SetHidden(EDPZ);
 				NewEle("Dev_Canvas", "div", "left:0px; top:0px; pointer-events:none; position:absolute;width:1500px;height:600px;z-index:200", 0, EDAll);
 NewEle("Canvas", "canvas", "pointer-events:none; border:0px solid red;top:0px;left:0px;z-index:200;", {height:600,width:1500}, $("Dev_Canvas"));
 Show_canvas = $('Canvas'), Show_ctx = Show_canvas.getContext('2d');
@@ -132,7 +133,7 @@ oSym.addTask(1, function(canvas, ctx, alpha, kind){
 				oSym.addTask(1, arguments.callee, [canvas, ctx, alpha + 0.05, kind]);
 			}
 		}, [Show_canvas, Show_ctx, 0, 0]);
-		NewEle("NextLevel", "input", "position:absolute;left:5px;top:550px;width:225px;height:35px;border-radius:12.5px;white-space:pre;background:rgba(0,0,0,0.733);color:rgb(255,255,255);font-family:楷体;font-size:22px;font-weight:bold;cursor:pointer;visibility:visible;", {
+		NewEle("NextLevel", "input", "position:absolute;left:300px;top:500px;width:225px;height:35px;border-radius:12.5px;white-space:pre;background:rgba(0,0,0,0.733);color:rgb(255,255,255);font-family:楷体;font-size:22px;font-weight:bold;cursor:pointer;visibility:visible;", {
                 onclick: function() {
                 SelectModal(45);
 				alert("下次打开游戏时，您可以在指令行输入“OjAdqzAdqzHdidBvhz”以证明你通过此关（建议自行保存）");
