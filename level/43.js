@@ -26,12 +26,6 @@ oS.Init({
 		if(oP.FlagZombies>24){
       AppearTombstones(8,9,2),oP.SetTimeoutTomZombie([oZombie,oConeheadZombie,oPeaZombie,oImp,oFootballZombie])
     }
-	if(oP.FlagZombies>24){
-        for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies&&($Z[i].oPrivateAct=$Z[i].PrivateAct,$Z[i].PrivateAct=function(a){
-          a.oPrivateAct(a);
-          oNewspaperZombie.prototype.JudgeHidden(a)
-        });
-	}
 	if(oP.FlagZombies>17){
         for (i in $Z) $Z[i]&&$Z[i].PZ&&Math.random()*100>Math.ceil(oP.FlagZombies*1.5)&&oLadderZombie.prototype.getAid($Z[i],0,oP.FlagZombies*100);
 	}
@@ -39,7 +33,7 @@ oS.Init({
 	StartGameMusic: "rebeatedupnight",
 	LoadAccess: function(a) {
 if($User.Visitor.Progress<43)return document.write("跳关好玩吗？");
-  CheckEditZombie(oS.LevelEName);
+  CheckEditZombie();
   oHypnoShroom.prototype.Tooltip="";
   oHypnoShroom.prototype.Produce="你好，房主";
 	SetHidden($("dChapter1"),$("dChapter2"),$("dChapter3"),$("dChapter4"));
