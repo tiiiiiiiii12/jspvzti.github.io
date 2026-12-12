@@ -50,13 +50,9 @@ oS.Init({
 	LoadAccess: function(a) {
 if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 	oAudio["Look up at the Sky"].playbackRate=Math.random()*0.7+0.7;//音乐变速
-  cPoleVaultingZombie=oPoleVaultingZombie;
   oPoleVaultingZombie=oPoleVaultingZombie_5;
-  cNewspaperZombie=oNewspaperZombie;
   oNewspaperZombie=oNewspaperZombie_5;
-  cPogoZombie=oPogoZombie;
   oPogoZombie=oPogoZombie_5;
-  cGargantuar=oGargantuar;
   oGargantuar=oGargantuar_5;
 	NewEle("DivTeach", "div", 0, 0, EDAll);
 		(function(d) {
