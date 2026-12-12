@@ -1829,12 +1829,12 @@ PoleNum:0,
                 [d, b, a, c, e])
         }
   })
-	}
+	};
 	if(s>43){
 		cNewspaperZombie=oNewspaperZombie;
 		cGargantuar=oGargantuar;
 		cPogoZombie=oPogoZombie;
-		var oGargantuar = InheritO(oZombie, {
+var oGargantuar = InheritO(oZombie, {
   PicArr: (function() {
     var a = "images/Zombies/Gargantuar/",b="images/Zombies/GigaGargantuar/";
     return ["images/Card/Zombies/Gargantuar.png", a + "0.gif", a + "Walk.gif", a + "Attack.gif" + $Random + Math.random(), a + "ImpToLand.gif", a + "throwImp.gif", a + "ImplessDie.gif", a + "Die.gif", a + "ImplessWalk.gif", a + "0.gif", a + "ImplessAttack.gif" + $Random + Math.random(),b + "ImplessDie.gif",b + "ImplessWalk.gif",b + "ImplessAttack.gif" + $Random + Math.random()]
@@ -2353,7 +2353,8 @@ PoleNum:0,
                     },
                     [h, f[[g.NormalGif = g.OrnLostNormalGif, g.AttackGif = g.OrnLostAttackGif][b]]]))
         }
-    }),oPogoZombie=InheritO(oZombie,{
+    }),
+oPogoZombie=InheritO(oZombie,{
 EName:"oPogoZombie",
 CName:"跳跳僵尸",
 HP:600,
@@ -2516,7 +2517,7 @@ a.EleBody.style.top="0px";
 a.Move(a.EleBody,0,a.MaxTop)
 }
 });
-	}
+}
 },
 SelectCard = function(c) {
 	PlayAudio("tap");
