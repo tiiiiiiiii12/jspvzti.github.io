@@ -2749,6 +2749,7 @@ oGloomShroom = InheritO(oFumeShroom, {
   power: 0,
   IceAttack:45,
 FireAttack:90,
+jinyinAct:function(){},
 getFreeze:function(){},
   PicArr: ["images/Card/Plants/GloomShroom.png", "images/Plants/GloomShroom/0.gif", "images/Plants/GloomShroom/GloomShroom.gif", "images/Plants/GloomShroom/GloomShroomSleep.gif", "images/Plants/GloomShroom/GloomShroomAttack.gif", "images/Plants/GloomShroom/GloomShroomBullet.gif"],
   AudioArr: ["kernelpult", "kernelpult2"],
@@ -2885,7 +2886,7 @@ NewEle("oAttack_" + c.id, "div",
         PicArr: ["images/Card/Plants/PuffShroom.png", "images/Plants/PuffShroom/0.gif", "images/Plants/PuffShroom/PuffShroom.gif", "images/Plants/PuffShroom/PuffShroomSleep.gif", "images/Plants/ShroomBullet.gif", "images/Plants/ShroomBulletHit.gif"],
         AudioArr: ["puff"],
         Tooltip: "向敌人发射短程孢子",
-        Produce: '小喷菇是免费的，不过射程很近。<p>伤害：<font color="#FF0000">中等</font><br>范围：<font color="#FF0000">近<br>白天要睡觉</font></p>小喷菇认大喷菇为老大，他们喜欢一起去参加例如“搞钱了啦”之类的活动，经常找双发射手battle，当然这是在小喷菇发现僵尸前的事了',
+        Produce: '小喷菇是免费的，不过射程很近。<br>伤害：<font color="#FF0000">中等</font><br>范围：<font color="#FF0000">近<br>精英形态：<font color="#FF0000">攻击时发动两侧的小喷菇进行协同攻击</font><br>白天要睡觉</font></p>小喷菇认大喷菇为老大，他们喜欢一起去参加例如“搞钱了啦”之类的活动，经常找双发射手battle，当然这是在小喷菇发现僵尸前的事了',
         GetDX: CPlants.prototype.GetDX,
         getTriggerRange: function(a, b, c) {
             return [
@@ -2902,11 +2903,15 @@ NewEle("oAttack_" + c.id, "div",
         PrivateDie: function(a) {
             a.BulletEle = null;
         },
-        NormalAttack: function() {
+        NormalAttack: function(A) {
             PlayAudio("puff");
             var b = this,
                 c = "PSB" + Math.random(),
                 a = b.AttackedLX;
+			if(!A&&b.jinyin){
+				oGd.$[b.R+"_"+(b.C-1)+"_"+1]&&oGd.$[b.R+"_"+(b.C-1)+"_"+1].EName==b.EName&&oGd.$[b.R+"_"+(b.C-1)+"_"+1].NormalAttack(true);
+				oGd.$[b.R+"_"+(b.C+1)+"_"+1]&&oGd.$[b.R+"_"+(b.C+1)+"_"+1].EName==b.EName&&oGd.$[b.R+"_"+(b.C+1)+"_"+1].NormalAttack(true);
+			};
             EditEle(b.BulletEle.cloneNode(false), {
                     id: c
                 },
