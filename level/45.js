@@ -1,0 +1,152 @@
+oCatapultZombie=oCatapultZombie_5;
+oS.Init({
+  PName:[oHypnoShroom,oSquash,oHypnoShroom],
+  ZName:[oZombie,oZombie2,oZombie3,oConeheadZombie,oDancingZombie,oScreenDoorZombie,oFootballZombie,oBackupDancer,oTallNutZombie,oGargantuar,oNewspaperZombie,oCatapultZombie],
+  PicArr:["images/interface/background_Dark.jpg","images/interface/trophy.png","images/interface/Tombstones.png","images/interface/Tombstone_mounds.png"],
+  backgroundImage:"images/interface/background_Dark.jpg",
+  CanSelectCard:0,
+  DKind:0,
+  LevelName:"5-5:以牙还牙",
+  LvlEName:45,
+  LargeWaveFlag:{
+    10: $("imgFlag4"),
+		20: $("imgFlag3"),
+		30: $("imgFlag2"),
+		40: $("imgFlag1")
+  },
+  StaticCard:0,
+  StartGame:function(){
+    StopMusic();
+    PlayMusic(oS.LoadMusic=oS.StartGameMusic);
+    SetVisible($("tdShovel"),$("dFlagMeter"),$("dTop"));
+    SetHidden($("dSunNum"));
+    oS.InitLawnMower();
+    PrepareGrowPlants(function(){
+      oP.Monitor({
+        f:function(){
+          (function(){
+            var a=ArCard.length;
+            if(a<10){
+              var c=oS.PName,
+                b=Math.floor(Math.random()*c.length),
+                e=c[b],d=e.prototype,
+                f="dCard"+Math.random();
+              ArCard[a]={
+                DID:f,
+                PName:e,
+                PixelTop:600
+              };
+              NewImg(f,d.PicArr[d.CardGif],"top:600px;width:100px;height:120px;cursor:pointer;clip:rect(auto,auto,60px,auto)",$("dCardList"),{
+                onmouseover:function(){
+                  ViewPlantTitle(GetChoseCard(f),g)
+                },
+                onmouseout:function(){
+                  SetHidden($("dTitle"))
+                },
+                onclick:function(g){
+                  ChosePlant(g,oS.ChoseCard,f)
+                }
+              })
+            }
+            oSym.addTask(400,arguments.callee,[])})();
+          (function(){
+            var b=ArCard.length,
+              a,
+              c;
+            while(b--){
+              (c=(a=ArCard[b]).PixelTop)>60*b&&($(a.DID).style.top=(a.PixelTop=c-1)+"px")
+            }
+            oSym.addTask(5,arguments.callee,[])})();
+          AppearTombstones(6,9,12);
+          CSpeed(2,10,2);
+        },ar:[]
+      },function(a){
+        oP.FlagZombies>35&&oP.SetTimeoutTomZombie([oZombie,oConeheadZombie,oCatapultZombie,oNewspaperZombie,oGargantuar])});
+      oP.AddZombiesFlag();
+      SetVisible($("dFlagMeterContent"))
+    })
+  }
+},{
+  AZ:[
+    [oZombie,4,1],
+    [oZombie2,2,1],
+    [oZombie3,2,1],
+    [oConeheadZombie,5,1],
+    [oScreenDoorZombie,1,1],
+    [oFootballZombie,1,1],
+    [oDancingZombie,1,1],
+    [oGargantuar,1,1],
+    [oNewspaperZombie,1,1],
+    [oCatapultZombie,1,1],
+    [oTallNutZombie,1,1]
+  ],
+  FlagNum:40,
+  FlagToSumNum:{
+    a1:[3,5,9,10,13,15,19,20,23,25,29,30,33,35,39],
+    a2:[3,6,12,20,16,27,36,45,25,40,54,60,35,60,80,100]
+  },
+  FlagToMonitor:{
+    9:[ShowLargeWave,0],
+    19:[ShowLargeWave,0],
+    29:[ShowLargeWave,0],
+    29:[ShowFinalWave,0]
+  },
+  FlagToEnd:function(){
+    NewImg("imgSF","images/interface/trophy.png","left:260px;top:233px",EDAll,{
+      onclick:function(){
+        SelectModal(46);
+        PlayAudio("winmusic");
+      }
+    });
+    NewImg("PointerUD","images/interface/PointerDown.gif","top:198px;left:269px",EDAll)
+  }
+},{
+  GetChoseCard:function(b){
+    var a=ArCard.length;
+    while(a--){
+      ArCard[a].DID==b&&(oS.ChoseCard=a,a=0)
+    }
+    return oS.ChoseCard
+  },
+  ChosePlant:function(a,b){
+    a=window.event||a;var f=ArCard[oS.ChoseCard],
+      e=a.clientX+EBody.scrollLeft||EElement.scrollLeft,
+      d=a.clientY+EBody.scrollTop||EElement.scrollTop,
+      c=f.PName.prototype;
+    oS.Chose=1;
+    EditImg(NewImg("MovePlant",c.PicArr[c.StaticGif],"left:"+e-0.5*(c.beAttackedPointL+c.beAttackedPointR)+"px;top:"+d+20-c.height+"px;z-index:254",EDAll).cloneNode(false),"MovePlantAlpha","",{
+      visibility:"hidden",filter:"alpha(opacity=40)",opacity:0.4,zIndex:30
+    },EDAll);
+    SetAlpha($(f.DID),50,0.5);
+    SetHidden($("dTitle"));
+    GroundOnmousemove=GroundOnmousemove1
+  },
+  CancelPlant:function(){
+    ClearChild($("MovePlant"),$("MovePlantAlpha"));
+    oS.Chose=0;
+    SetAlpha($(ArCard[oS.ChoseCard].DID),100,1);
+    oS.ChoseCard="";
+    GroundOnmousemove=function(){}},
+  GrowPlant:function(k,c,b,f,a){
+    var i=oS.ChoseCard,
+      g=ArCard[i],
+      h=g.PName,
+      j=h.prototype,
+      d=g.DID,
+      e;
+    j.CanGrow(k,f,a)?function(){
+      (new h).Birth(c,b,f,a,k);
+      oSym.addTask(20,SetNone,[SetStyle($("imgGrowSoil"),{
+        left:c-30+"px",top:b-40+"px",zIndex:3*f,visibility:"visible"
+      })]);
+      ClearChild($("MovePlant"),$("MovePlantAlpha"));
+      $("dCardList").removeChild(e=$(d));
+      e=null;
+      ArCard.splice(i,1);
+      oS.ChoseCard="";
+      oS.Chose=0;
+      GroundOnmousemove=function(){}
+    }():CancelPlant()
+  },
+  ViewPlantTitle:function(a){}
+});
