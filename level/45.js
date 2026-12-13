@@ -5,7 +5,7 @@ oPogoZombie=oPogoZombie_5;
 oGargantuar=oGargantuar_5;
 oS.Init({
   PName:[oHypnoShroom,oSquash,oHypnoShroom],
-  ZName:[oZombie,oZombie2,oZombie3,oConeheadZombie,oDancingZombie,oScreenDoorZombie,oFootballZombie,oBackupDancer,oTallNutZombie,oGargantuar,oNewspaperZombie,oCatapultZombie],
+  ZName:[oZombie,oZombie2,oZombie3,oConeheadZombie,oScreenDoorZombie,oFootballZombie,oTallNutZombie,oGargantuar,oNewspaperZombie,oCatapultZombie],
   PicArr:["images/interface/background_Dark.jpg","images/interface/trophy.png","images/interface/Tombstones.png","images/interface/Tombstone_mounds.png"],
   backgroundImage:"images/interface/background_Dark.jpg",
   CanSelectCard:0,
@@ -79,7 +79,6 @@ oS.Init({
     [oConeheadZombie,5,1],
     [oScreenDoorZombie,1,1],
     [oFootballZombie,1,1],
-    [oDancingZombie,1,1],
     [oGargantuar,1,1],
     [oNewspaperZombie,1,1],
     [oCatapultZombie,1,1],
