@@ -2908,7 +2908,7 @@ NewEle("oAttack_" + c.id, "div",
             var b = this,
                 c = "PSB" + Math.random(),
                 a = b.AttackedLX;
-			if(!A&&b.jinyin){
+			if(A!=true&&b.jinyin){
 				oGd.$[b.R+"_"+(b.C-1)+"_"+1]&&oGd.$[b.R+"_"+(b.C-1)+"_"+1].EName==b.EName&&oGd.$[b.R+"_"+(b.C-1)+"_"+1].NormalAttack(true);
 				oGd.$[b.R+"_"+(b.C+1)+"_"+1]&&oGd.$[b.R+"_"+(b.C+1)+"_"+1].EName==b.EName&&oGd.$[b.R+"_"+(b.C+1)+"_"+1].NormalAttack(true);
 			};
@@ -3074,6 +3074,7 @@ NewEle("oAttack_" + c.id, "div",
         PicArr: ["images/Card/Plants/HypnoShroom.png", "images/Plants/HypnoShroom/0.gif", "images/Plants/HypnoShroom/HypnoShroom.gif", "images/Plants/HypnoShroom/HypnoShroomSleep.gif"],
         Tooltip: "让一只僵尸为你作战",
         num:0,
+		ChangeCallBack:function(){},
 		PrivateBirth:function(a){
 			oSym.addTask(3000,function(a){
 				$P[a.id]&&oP.SetTimeoutTomZombies1([oZombie]);
