@@ -1,4 +1,8 @@
 oCatapultZombie=oCatapultZombie_5;
+oPoleVaultingZombie=oPoleVaultingZombie_5;
+oNewspaperZombie=oNewspaperZombie_5;
+oPogoZombie=oPogoZombie_5;
+oGargantuar=oGargantuar_5;
 oS.Init({
   PName:[oHypnoShroom,oSquash,oHypnoShroom],
   ZName:[oZombie,oZombie2,oZombie3,oConeheadZombie,oDancingZombie,oScreenDoorZombie,oFootballZombie,oBackupDancer,oTallNutZombie,oGargantuar,oNewspaperZombie,oCatapultZombie],
@@ -16,6 +20,7 @@ oS.Init({
   },
   StaticCard:0,
   StartGame:function(){
+	if($User.Visitor.Progress<45)return document.write("跳关好玩吗？");
     StopMusic();
     PlayMusic(oS.LoadMusic=oS.StartGameMusic);
     SetVisible($("tdShovel"),$("dFlagMeter"),$("dTop"));
@@ -101,6 +106,7 @@ oS.Init({
     NewImg("PointerUD","images/interface/PointerDown.gif","top:198px;left:269px",EDAll)
   }
 },{
+  AutoSelectCard:function(){},
   GetChoseCard:function(b){
     var a=ArCard.length;
     while(a--){
