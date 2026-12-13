@@ -184,7 +184,7 @@ var oGargantuar_5 = InheritO(oZombie, {
     }
     h.canWalk(h, h.id) && h.hasthrew < h.throwImpnum && (GetC(h.ZX) > 3 || !h.PZ) && !h.isAttacking && (h.HP <= h.MaxHP * 0.5) && h.throwImp(h);
   },
-  flycd:1000,
+  flycd:2000,
   jinyinAct: function(a) {
     a.num = a.Privatenum||Math.random() * 100;
     let z = a.Ele;
@@ -434,7 +434,7 @@ var oGargantuar_5 = InheritO(oZombie, {
 		a.Speed=a.OSpeed=4;
     var z = a.Ele;
     z.SquashHeadId = "Squash" + Math.random();
-    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-70px;", 0);
+    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-50px;", 0);
     z.appendChild(squash);
   a.PrivateAct=function(a) {
     let z = a.Ele;
@@ -878,9 +878,9 @@ oCatapultZombie_5=InheritO(oZomboni,{
 	HP:850,
 	Lvl:5,
 	SunNum:200,
-	Speed:3.5,
-	OSpeed:3.5,
-LostPaperSpeed:3.5,
+	Speed:3,
+	OSpeed:3,
+LostPaperSpeed:3,
 tasktime:25,
 	StandGif: 1,
 	DieGif: 5,
