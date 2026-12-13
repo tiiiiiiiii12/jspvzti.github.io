@@ -107,7 +107,7 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
     [oPeaZombie, 1, 1],
 	  [oPogoZombie, 1, 4]
 	],
-	FlagNum: 36,
+	FlagNum: 35,
   FlagToSumNum: {
 		a1: [3, 5, 9,13,15,19,23,25,29],
 		a2: [3, 4, 12,20,8,15,23,13,24,50]
@@ -115,7 +115,7 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 	FlagToMonitor: {
 		9: [ShowLargeWave, 0],
     19: [ShowLargeWave, 0],
-    29: [ShowFinalWave, 0] 
+    35: [ShowFinalWave, 0] 
 	},
 		FlagToEnd: function() {
 		NewImg("imgSF", "images/interface/ZombieNoteSmall.png", "left:667px;top:220px", EDAll, {
