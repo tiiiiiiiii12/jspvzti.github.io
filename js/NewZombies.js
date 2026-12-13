@@ -1323,7 +1323,7 @@ b.AutoReduceHP(b.id)
 a.Move&&a.canWalk(a,a.id)&&(GetC(a.ZX+30)<=8)&&a.basketballNum>0&&a.checkThrow(a);
 a.JudgeDirection(a);
 },
-BlockHPTime:1200,
+BlockHPTime:1000,
 JudgeDirection:function(a){},
 	jinyinAct:function(a){
 		a.num=a.Privatenum||Math.random()*100;
