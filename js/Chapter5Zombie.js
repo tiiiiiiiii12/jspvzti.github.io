@@ -871,4 +871,249 @@ PoleNum:0,
                 },
                 [d, b, a, c, e])
         }
-  })
+  }),
+oCatapultZombie_5=InheritO(oZomboni,{
+	EName:"oCatapultZombie_5",
+	CName:"投石车僵尸",
+	HP:850,
+	Lvl:5,
+	SunNum:200,
+	Speed:3.5,
+	OSpeed:3.5,
+LostPaperSpeed:3.5,
+tasktime:25,
+	StandGif: 1,
+	DieGif: 5,
+	BoomDieGif: 5,
+	AttackGif:2,
+	Move:true,
+	BodyType:1,
+width:166,
+height:180,
+GetDTop:0,
+	ballsrc:"images/interface/Zombie_catapult_basketball.png",
+	ballAttack:75,
+	basketballNum:40,
+	Produce: '它操作着重型机器<br>韧性：<font color="#FF0000">中（850）</font><br>精英形态一：<font color="#FF0000">随机投掷僵尸头，若杀死植物则在落点生成僵尸，反之则在投篮车的位置</font><br>精英形态二：<font color="#FF0000">叶子保护伞，投篮球时血量低于170时锁血一段时间</font><br>特点：<font color="#FF0000">碾压植物，投掷篮球</font><br>自从有僵尸提议“把篮球和鸡联系起来想一想”之后，他似乎开窍了许多',
+	PicArr: (function() {
+			var b = "images/Zombies/CatapultZombie/";
+			return ["images/Card/Zombies/Catapult.png", b + "1.gif", b + "Walk.gif", b + "flatTire.gif"+$Random, b + "Throw.gif",b+"BoomDie.gif"+$Random]
+	})(),
+lookHP:function(c){
+	var B = NewEle("dHP"+c.id, "div", "position:absolute;color:yellow;width:80px;height:30px;font-size:12px;z-index:100;" + c.getShadow(c), "", c.Ele);
+    oSym.addTask(0, function(c,B) {
+      B.innerHTML = (c.OrnHP > 0 ? c.OrnHP + "+" + c.HP : c.HP) +"/"+c.basketballNum+"<br>精英:"+c.jinyin//增加篮球数量的显示（没有找到无篮球的动画qwq)
+      oSym.addTask(5, arguments.callee, [c,B])
+    }, [c,B])
+	},
+checkThrow:function(a){
+if(a.basketballNum<=0){return a.Move=true}
+let num;
+let Order=[1,2,3,0];
+let Z=oZ[a.PZ?"getArHZ":"getArZ"](a.PZ?100:a.ZX,a.PZ?a.ZX:oS.W,a.R);
+let TZ=a.PZ?Z[0]:Z[Z.length-1];
+Z.length&&!num&&(a.Move&&(a.Move=false),a.Throw(TZ,TZ.AttackedLX+20,GetY(a.R)-40),num=true)
+for (let C=1;C<=GetC(a.ZX);C++){
+  for (let i=0;i<Order.length;i++){
+let P=oGd.$[a.R+"_"+C+"_"+Order[i]];
+a.PZ&&!num&&P&&P.canEat&&(a.Move&&(a.Move=false),a.Throw(P,P.AttackedLX+20, GetY(a.R)-40),num=true)
+  }
+}
+!num&&!a.Move&&(a.Move=true)
+},
+  getAngle(x, y, lastX, lastY) {
+    return (180 / Math.PI) * Math.atan2(y - lastY, x - lastX);
+  },
+Throw:function(p,X,Y){
+var a=this;
+var P=p;
+a.EleBody.src=a.PicArr[4];
+    a.BulletEle = NewImg(
+      0,
+     a.ballsrc,
+      "left:" +
+      (a.ZX + (a.WalkDirection?-140:140)) +
+      "px;top:" +
+      (a.pixelTop + 100) +
+      "px;visibility:hidden;z-index:" +
+      (a.zIndex + 2)
+    );
+    var bullet = EditEle(
+      a.BulletEle.cloneNode(false), {
+        id: "CB" + Math.random(),
+      },
+      0,
+      EDPZ
+    );
+    oSym.addTask(100, (_) => {
+	if(!$Z[a.id])return;
+	--a.basketballNum;
+	PlayAudio("basketball");
+      SetVisible(bullet);
+      var x = a.ZX + (a.WalkDirection?-140:140);
+      var y = a.pixelTop + 100;
+      var RelativePos = [X,Y];
+      var s = Math.abs(x - RelativePos[0]);
+      var x2 = Math.abs(x - s);
+      var gravity = 0.2;
+      var vy = -10;
+      var vx = -(gravity * s) / (2 * vy);
+      var lastTime = 0;
+      var zY = RelativePos[1];
+      var [lastX, lastY] = [x, y];
+      var defAngle = a.getAngle(x - (a.PZ?vx:-vx), y + vy + gravity, lastX, lastY);
+      (function drawFrame() {
+        vy += gravity;
+        bullet.style.left = (x -= (a.PZ?vx:-vx)) + "px";
+        bullet.style.top = (y += vy) + "px";
+		bullet.style.transform = `rotate(${
+          a.getAngle(x, y, lastX, lastY) - defAngle - 25
+        }deg)`;
+        if ((a.PZ? x <= X && y>=Y : x >= X && y>=Y) || s < 40) {
+          bullet && ClearChild(bullet);
+if($P[P.id]){
+a.jinyinCustom(a,P.HP<=150?X:a.ZX,Y);
+P.getPea(a, 3, a.ballAttack*a.level);
+}else if($Z[P.id]){
+a.jinyinCustom(a,P.HP<=150?X:a.ZX,Y);
+P.getHit2(P,a.ballAttack*a.level,0)
+}else{
+a.jinyinCustom(a,a.ZX,Y);
+}
+          $Z[a.id]&&(a.EleBody.src=a.PicArr[a.NormalGif],
+					 oSym.addTask(a.cd,function(a){
+						 $Z[a.id]&&a.checkThrow(a)
+					 },[a]));
+          return;
+        }
+        var currTime = new Date().getTime();
+        var timeToCall = Math.max(0, 50 / 3 - (currTime - lastTime)) / 10;
+        oSym.addTask(timeToCall, drawFrame);
+        lastTime = currTime + timeToCall;
+        [lastX, lastY] = [x, y];
+      })();
+    })
+},
+	cd:1,
+	jinyinCustom:function(){},
+	JudgeIce:function(){},
+	getSnowPea:OrnNoneZombies.prototype.getSnowPea,
+	getFirePea:OrnNoneZombies.prototype.getFirePea,
+	prepareBirth:CZombies.prototype.prepareBirth,
+GoingDie:function(){
+var b=this;
+b.beAttacked=0;
+b.AutoReduceHP(b.id)
+},
+		beAttackedPointL: 0,
+		beAttackedPointR: 150,
+		BreakPoint: 90,
+	flatTire: function() {
+			var b = this;
+			b.EleBody.src = "images/Zombies/CatapultZombie/flatTire.gif";
+			b.beAttacked = 0;
+			b.HP = 0;
+			b.getHit0 = b.getHit1 = b.getHit2 = b.getHit3 = function() {};
+			b.ChkActs = b.ChkActs1 = function() {};
+			oSym.addTask(290,
+			function(e, c) {
+				var d = $Z[e];
+				d && d.NormalDie()
+			},
+			[b.id, b.EleBody])
+		},
+	PrivateDie:function(a){
+		ClearChild($(a.Ele.jinyinImg))
+	},
+	PrivateAct:function(a){
+a.Move&&a.canWalk(a,a.id)&&(GetC(a.ZX+30)<=8)&&a.basketballNum>0&&a.checkThrow(a);
+a.JudgeDirection(a);
+},
+BlockHPTime:1000,
+JudgeDirection:function(a){},
+	jinyinAct:function(a){
+		a.num=a.Privatenum||Math.random()*100;
+	var z = a.Ele;
+    z.jinyinImg = "jinyin_" + Math.random();
+	if(a.num>=50){
+			let jinyinImg = NewImg(z.jinyinImg, "images/Plants/UmbrellaLeaf/UmbrellaLeaf.gif", "position:absolute;opacity:.5;left:-100px;top:-40px;", 0);
+    z.appendChild(jinyinImg);
+	a.JudgeDirection=function(a){
+	var P = a.Ele;
+      (a.WalkDirection == a.check) && ($(P.jinyinImg)&&SetStyle($(P.jinyinImg), {
+            transform: a.WalkDirection ? "rotateY(0deg)" : "rotateY(180deg)",
+            left: a.WalkDirection ? "40px" : "-100px"
+          }),
+        a.check = a.WalkDirection ? 0 : 1);
+	};
+	a.getHit=a.getHit0=a.getHit1=a.getHit2=a.getHit3=function(a,d){
+		var Att=Math.min(d,a.HP-a.MaxHP*0.2);
+		if(Att==a.HP-a.MaxHP*0.2){
+			a.cd=0;
+			a.CanRebound=true;
+			$(a.Ele.jinyinImg).style.opacity=1;
+			oSym.addTask(a.BlockHPTime,function(a){
+				$Z[a.id]&&a.CanRebound&&(ClearChild($(a.Ele.jinyinImg)),a.CanRebound=false,a.getHit=a.getHit0=a.getHit1=a.getHit2=a.getHit3=OrnNoneZombies.prototype.getHit);
+			},[a])
+		};
+		OrnNoneZombies.prototype.getHit0(a,Att)
+	};
+	}else{
+	let jinyinImg = NewImg(z.jinyinImg, "images/Zombies/Zombie/ZombieHead.png", "position:absolute;left:30px;top:80px;", 0);
+    z.appendChild(jinyinImg);
+	a.JudgeDirection=function(a){
+	var P = a.Ele;
+      (a.WalkDirection == a.check) && (SetStyle($(P.jinyinImg), {
+            transform: a.WalkDirection ? "rotateY(180deg)" : "rotateY(0deg)"
+          }),
+        a.check = a.WalkDirection ? 0 : 1);
+	};
+		a.jinyinCustom=function(a,X,Y){
+			let z=CustomZombie(oZombie,GetR(Y),Math.max(GetC(X),3),!a.PZ);
+			z.jinyinnum=0;
+			z.Privatenum=30;
+			z.PrivateBirth=function(b){
+				b.EleBody.style.top=b.height+"px";
+				b.AppearDownZ(b)
+			}
+		};
+	a.checkThrow=function(a){
+if(a.basketballNum<=0){return a.Move=true}
+let num;
+let Order=[1,2,3,0];
+let Z=oZ[a.PZ?"getArHZ":"getArZ"](a.PZ?100:a.ZX,a.PZ?a.ZX:oS.W,a.R);
+let TZ=Z[Math.floor(Math.random()*Z.length)];
+Z.length&&!num&&(a.Move&&(a.Move=false),a.Throw(TZ,TZ.AttackedLX+20,GetY(a.R)-40),num=true);
+if(a.PZ){
+let Plist=[];
+for (let C=1;C<=GetC(a.ZX);C++){
+  for (let i=0;i<Order.length;i++){
+	  let P=oGd.$[a.R+"_"+C+"_"+Order[i]];
+	  if(P && ((Plist.findIndex(P=>P.C===C))!=-1)) continue;//如果已有植物被锁定则跳过本格
+	  P&&P.canEat&&Plist.push(P);
+  }
+}
+let HitP=Plist[Math.floor(Math.random()*Plist.length)];
+Plist.length&&!num&&(a.Move&&(a.Move=false),a.Throw(HitP,HitP.AttackedLX+20,GetY(a.R)-40),num=true);
+}
+!num&&!a.Move&&(a.Move=true)
+};
+		a.ballAttack*=2;
+		a.ballsrc="images/Zombies/Zombie/ZombieHead.png";
+		a.cd*=100;
+	}
+	},
+	getFirePeaSputtering:OrnNoneZombies.prototype.getFirePeaSputtering,
+	getPea:OrnNoneZombies.prototype.getPea,
+	getFreeze:CZombies.prototype.getFreeze,
+	getHit:OrnNoneZombies.prototype.getHit,
+	getHit0:OrnNoneZombies.prototype.getHit0,
+	getHit1:OrnNoneZombies.prototype.getHit1,
+	getHit2:OrnNoneZombies.prototype.getHit2,
+	getHit3:OrnNoneZombies.prototype.getHit3,
+	getSlow:CZombies.prototype.getSlow,
+	AttackZombie:CZombies.prototype.AttackZombie,
+	BirthCallBack:CZombies.prototype.BirthCallBack,
+	ChkActs:CZombies.prototype.ChkActs,
+	AttackZombie:oZomboni.prototype.AttackZombie
+})
