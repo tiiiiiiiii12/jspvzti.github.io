@@ -109,7 +109,7 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 	],
 	FlagNum: 35,
   FlagToSumNum: {
-		a1: [3, 5, 9,13,15,19,23,25,29],
+		a1: [3, 5, 9,13,15,19,23,25,33],
 		a2: [3, 4, 12,20,8,15,23,13,24,50]
 	},
 	FlagToMonitor: {
@@ -121,7 +121,8 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 		NewImg("imgSF", "images/interface/ZombieNoteSmall.png", "left:667px;top:220px", EDAll, {
 			onclick: function() {
 				PlayAudio("winmusic");
-				SetHidden($("PointerUD"),EDPZ,$("dCardList"),$("dMenu"));
+				StopMusic();
+				SetHidden($("PointerUD"),$("dCardList"),$("dMenu"));
 				NewEle("Dev_Canvas", "div", "left:0px; top:0px; pointer-events:none; position:absolute;width:1500px;height:600px;z-index:200", 0, EDAll);
 NewEle("Canvas", "canvas", "pointer-events:none; border:0px solid red;top:0px;left:0px;z-index:200;", {height:600,width:1500}, $("Dev_Canvas"));
 Show_canvas = $('Canvas'), Show_ctx = Show_canvas.getContext('2d');
