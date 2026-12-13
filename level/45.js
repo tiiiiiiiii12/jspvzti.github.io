@@ -78,16 +78,16 @@ oS.Init({
     [oZombie3,2,1],
     [oConeheadZombie,5,1],
     [oScreenDoorZombie,1,1],
-    [oFootballZombie,1,1],
-    [oGargantuar,1,1],
-    [oNewspaperZombie,1,1],
-    [oCatapultZombie,1,1],
+    [oFootballZombie,1,5],
+    [oGargantuar,1,10],
+    [oNewspaperZombie,1,5],
+    [oCatapultZombie,1,5],
     [oTallNutZombie,1,1]
   ],
   FlagNum:40,
   FlagToSumNum:{
     a1:[3,5,9,10,13,15,19,20,23,25,29,30,33,35,39],
-    a2:[3,6,12,20,16,27,36,45,25,40,54,60,35,60,80,100]
+    a2:[3,6,12,20,16,27,36,45,25,40,54,60,35,60,75,90]
   },
   FlagToMonitor:{
     9:[ShowLargeWave,0],
