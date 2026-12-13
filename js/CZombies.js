@@ -1931,12 +1931,12 @@ if(!a.beAttacked)return;
         LostPaperSpeed: 7.2,
 		ZKind:-2,
 			PrivateBirth:function(a){
-		if(Math.random()*100<10){
+		if(Math.random()*100<15){
 		a.Speed=a.OSpeed=4;
 		a.OrnHP*=3;
     var z = a.Ele;
     z.SquashHeadId = "Squash" + Math.random();
-    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-70px;", 0);
+    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-50px;", 0);
     z.appendChild(squash);
   a.PrivateAct=function(a) {
     let z = a.Ele;
@@ -2175,6 +2175,7 @@ oScreenDoorZombie = InheritO(oNewspaperZombie, {
   beAttackedPointR: 116,
   LostPaperSpeed: 1.6,
   ZKind:-1,
+  PrivateBirth:function(){},
   PicArr: (function() {
     var a = "images/Zombies/ScreenDoorZombie/",
       b = "images/Zombies/Zombie/";
