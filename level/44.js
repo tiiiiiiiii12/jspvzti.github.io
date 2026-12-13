@@ -35,7 +35,7 @@ oS.Init({
     }
 	if(oP.FlagZombies>24){
         for (i in $Z) {
-		if($Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies){
+		if($Z[i]&&$Z[i].PZ&&Math.random()*100>oP.FlagZombies/Math.max($Z[i].BodyType,1)){
 		$Z[i].oPrivateAct=$Z[i].PrivateAct;
 		$Z[i].PrivateAct=function(a){
 		try{
@@ -122,7 +122,7 @@ if($User.Visitor.Progress<44)return document.write("跳关好玩吗？");
 			onclick: function() {
 				PlayAudio("winmusic");
 				StopMusic();
-				SetHidden($("PointerUD"),$("dCardList"),$("dMenu"));
+				SetHidden($("PointerUD"),$("dFlagMeter"),$("dCardList"),$("dMenu"),$("dFlagMeterContent"));
 				NewEle("Dev_Canvas", "div", "left:0px; top:0px; pointer-events:none; position:absolute;width:1500px;height:600px;z-index:200", 0, EDAll);
 NewEle("Canvas", "canvas", "pointer-events:none; border:0px solid red;top:0px;left:0px;z-index:200;", {height:600,width:1500}, $("Dev_Canvas"));
 Show_canvas = $('Canvas'), Show_ctx = Show_canvas.getContext('2d');
