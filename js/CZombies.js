@@ -1930,6 +1930,57 @@ if(!a.beAttacked)return;
         beAttackedPointR: 130,
         LostPaperSpeed: 7.2,
 		ZKind:-2,
+			PrivateBirth:function(a){
+		if(Math.random()*100<10){
+		a.Speed=a.OSpeed=4;
+		a.OrnHP*=3;
+    var z = a.Ele;
+    z.SquashHeadId = "Squash" + Math.random();
+    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-70px;", 0);
+    z.appendChild(squash);
+  a.PrivateAct=function(a) {
+    let z = a.Ele;
+    let s = $(z.SquashHeadId);
+    if (!a.Ornaments) {
+      return s&&ClearChild(s)
+    }
+    for (let i = 3; i >= 0; i--) {
+      let p = oGd.$[a.R + "_" + GetC(a.ZX) + "_" + i];
+      Z = oZ[a.PZ ? "getHZ1" : "getZ0"](a.ZX, a.R);
+      if (a.canWalk(a,a.id)&&(p && p.canEat && a.PZ) || (Z && Z.beAttacked&&Z.Altitude==1)) {
+        a.canHit = true;
+      }
+    }
+    a.canHit && a.HitPlant(a);
+  },
+  a.PrivateDie=oSquashZombie.prototype.PrivateDie;
+  a.HitPlant=function(a) {
+    var z = a.Ele;
+    var s = $(z.SquashHeadId);
+    a.Ornaments&&(a.OrnHP=0,a.getHit0(a, 0));
+    a.ChkActs = a.ChkActs1 = function() {
+      return 1
+    };
+    EditImg(s, 0, "images/Plants/Squash/SquashAttack.gif", {
+      left: "0px",
+      top: "-50px"
+    }, 0);
+    oSym.addTask(60, function(a, s, Z) {
+      let g = oZ[a.PZ ? "getArHZ" : "getArZ"](a.ZX - 60, a.ZX + 60, a.R),
+        h = g.length;
+      while (h--) {
+        $Z[a.id] && g[h].getHit0(g[h], 1850, 0)
+      }
+      PlayAudio("gargantuar_thump");
+      for (let i = 3; i >= 0; i--) {
+        let p = oGd.$[a.R + "_" + GetC(a.ZX) + "_" + i];
+        p && $Z[a.id] && p.getHurt(a, 3, 1850);
+      }
+      oSym.addTask(20, ClearChild, [s,$(a.Ele.FumeDoor)]);
+    }, [a, s, Z]);
+  }
+		}
+	},
         PicArr: (function() {
             var a = "images/Zombies/NewspaperZombie/";
             return ["images/Card/Zombies/NewspaperZombie.png", a + "0.gif", a + "HeadWalk1.gif", a + "HeadAttack1.gif", a + "LostHeadWalk1.gif", a + "LostHeadAttack1.gif", a + "HeadWalk0.gif", a + "HeadAttack0.gif", a + "LostHeadWalk0.gif", a + "LostHeadAttack0.gif", a + "Head.gif" + $Random, a + "Die.gif" + $Random, a + "BoomDie.gif" + $Random, a + "LostNewspaper.gif", a + "1.gif"]
