@@ -2629,7 +2629,7 @@ jinyinAttackGif2: 8,
         },
         getTriggerRange: function(a, b, c) {
             return [
-                [b, Math.min(c + 550, oS.W), 0]
+                [b, Math.min(c + 450, oS.W), 0]
             ]
         },
 		jinyinAct:function(a){
@@ -2639,7 +2639,7 @@ jinyinAttackGif2: 8,
         NormalAttack: function() {
             PlayAudio("fume");
             var f = this,
-                d = oZ.getArZ(f.AttackedLX, Math.min(f.AttackedRX + 550, oS.W), f.R),
+                d = oZ.getArZ(f.AttackedLX, Math.min(f.AttackedRX + 450, oS.W), f.R),
                 e = d.length,
                 g,
                 c = f.id,
