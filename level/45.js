@@ -62,11 +62,11 @@ oS.Init({
               (c=(a=ArCard[b]).PixelTop)>60*b&&($(a.DID).style.top=(a.PixelTop=c-1)+"px")
             }
             oSym.addTask(5,arguments.callee,[])})();
-          AppearTombstones(6,9,12);
+          AppearTombstones(6,9,6);
           CSpeed(2,10,2);
         },ar:[]
       },function(a){
-        oP.FlagZombies>35&&oP.SetTimeoutTomZombie([oZombie,oConeheadZombie,oCatapultZombie,oNewspaperZombie,oGargantuar])});
+      oP.FlagZombies>37&&oP.SetTimeoutTomZombie([oZombie,oConeheadZombie,oCatapultZombie,oNewspaperZombie,oGargantuar])});
       oP.AddZombiesFlag();
       SetVisible($("dFlagMeterContent"))
     })
