@@ -522,13 +522,13 @@ oPogoZombie_5=InheritO(oZombie,{
 EName:"oPogoZombie_5",
 CName:"跳跳僵尸",
 HP:600,
-OSpeed:4.5,
-Speed:4.5,
+OSpeed:6,
+Speed:6,
 MaxTop:90,
 width:180,
 height:180,
 Lvl:3,
-LostPaperSpeed:4.5,
+LostPaperSpeed:1.6,
 StandGif:1,
 PicArr: (function() {
     var a = "images/Zombies/PogoZombie/";
@@ -540,7 +540,7 @@ getShadow:function(c) {
 Produce: '韧性：<font color="#FF0000">中(600)</font><br>精英形态一：<font color="#FF0000">大蒜，防具400血，防具存在时2秒换一次行</font><br>精英形态二：<font color="#FF0000">每隔一段时间召唤一个虚影代替自己行走，虚影一段时间后消失，消失时自身跳至虚影的位置，碾压自身格植物，并对周围植物造成250伤害</font></p>中年僵尸爱耍起',
 TopNum:1,
 PrivateJump:function(a){},
-HitDown:function(a){
+HitDown:function(a){//掉落跳杆
 a.AttackGif=5;
 a.NormalGif=4;
 a.OrnLostNormalGif=a.NormalGif;
@@ -562,7 +562,7 @@ NormalAttack:function(b,nul,jump){
 oSym.addTask(this.tasktime,function(a){
 if(!a)return;
 a.EleBody.style.top="0px";
-a.JumpRange=jump||180;
+a.JumpRange=jump||Math.random()*2+0?180:240;
 oSym.addTask(1,function(a,d,T){
 if(!$Z[a.id])return;
 if(oGd.$[a.R+"_"+GetC(a.ZX)+"_"+1]&&(oGd.$[a.R+"_"+GetC(a.ZX)+"_"+1].Stature>0|| oGd.$[a.R+"_"+GetC(a.ZX)+"_"+1].EName=="oBrains")&&a.PZ)return a.HitDown(a);
@@ -583,7 +583,7 @@ a.jinyin&&ClearChild($(a.Ele.NutHead))
 c.NormalDie(c);
 c.GoingDieHead(c.id,c.PicArr,c);
   },
-ShadowLiveTime:800,
+ShadowLiveTime:400,
 BeShadow:function(a){
 a.Altitude=4;
 a.jianshang=0;//无敌
@@ -634,7 +634,7 @@ c.OrnLostAttackGif=c.AttackGif;
       c.OrnBreakPoint2 = c.MaxOrnHP * 0.33;
       c.OrnBreakGif1=10;
       c.OrnBreakGif2=11;
-      c.Move(Nut,c.OrnLeft,c.MaxTop-c.OrnTop);
+      c.Move(Nut,c.OrnTop,c.MaxTop-c.OrnTop);
 	  c.PrivateAct=oWallNutZombie.prototype.PrivateAct;
 	  c.checkHP=oWallNutZombie.prototype.checkHP;
       oSym.addTask(50,function(c){
@@ -851,7 +851,7 @@ PoleNum:0,
                         },
                         [m, n])));
 					var C = GetC(h.ZX);
-			if(h.num>=50){
+			if(h.num>=50&&k.Stature<=0){
 					var R = Math.max(h.R - 1,1),
                         RM = h.R + 1 <= oS.R ? h.R + 1 : oS.R;
 			for(let i = R;i <= RM;i++){
