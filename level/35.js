@@ -150,7 +150,7 @@ oS.Init({
 					[
 						"images/interface/Dave3.gif", 200, "images/interface/Dave.gif", RandomDave, 
 						"按照你的意愿，砸到什么就看运气吧！（点击继续）"
-					], 
+					]
 				], function () { // 停止音乐，开始游戏
 					StopMusic(), PlayMusic(oS.LoadMusic = "Mountains"), CallBack();
 					var f = function () { // 检测这一部分是否结束
