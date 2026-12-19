@@ -1615,7 +1615,7 @@ NormalAttack:function(a){
                 (a = c[f]).Altitude < 2 && a.getThump(1400)
             }
         for(i=g.C;i<=9;i++){
-            !oGd.$[g.R+"_"+i+"_1"]&&g.jinyin&&num++<maxnum&&(CustomSpecial(oPotatoMine,g.R,i).jinyin=0);
+            !oGd.$[g.R+"_"+i+"_1"]&&g.CanGrow(oGd.$[g.R+"_"+i],g.R,i)&&g.jinyin&&num++<maxnum&&(CustomSpecial(oPotatoMine,g.R,i).jinyin=0);
         }
             g.Die(1);
             PlayAudio("potato_mine");
@@ -1648,7 +1648,7 @@ NormalAttack:function(a){
         PicArr: ["images/Card/Plants/Torchwood.png", "images/Plants/Torchwood/0.gif", "images/Plants/Torchwood/Torchwood.gif", "images/Plants/PB00.gif", "images/Plants/PB01.gif", "images/Plants/PB10.gif", "images/Plants/PB11.gif", "images/Plants/Torchwood/SputteringFire.gif"],
         AudioArr: ["firepea", "ignite", "ignite2"],
         Tooltip: "通过火炬树桩的豌豆将变为火球",
-        Produce: '火炬树桩可以把穿过他的豌豆变成火球，可以造成两倍伤害。<p>特点：<font color="#FF0000">让穿过他的火球造成两倍伤害。火球也会对附近僵尸造成溅射伤害</font><br>精英形态：每隔一段时间生产一个随机非紫卡植物罐子</p>每个人都喜欢并敬重火炬树桩。他们喜欢他的诚实和坚贞的友谊，以及增强豌豆伤害的能力，他曾经还找制陶工去拜师学艺过',
+        Produce: '火炬树桩可以把穿过他的豌豆变成火球，可以造成两倍伤害。<p>特点：<font color="#FF0000">让穿过他的火球造成两倍伤害。火球也会对附近僵尸造成溅射伤害</font><br>精英形态：在非传送带关卡每隔一段时间生产一个随机植物罐子</p>每个人都喜欢并敬重火炬树桩。他们喜欢他的诚实和坚贞的友谊，以及增强豌豆伤害的能力，他曾经还找制陶工去拜师学艺过',
         PrivateBirth: function(c) {
             var a = c.R,
                 b = c.C;
@@ -1668,7 +1668,7 @@ NormalAttack:function(a){
 		},
 		SetVase:function(e){
 		let Id=e.id;
-                if (!$P[Id]) return 0;
+                if (!$P[Id]&&!oS.StaticCard) return 0;
                 let d = $P[Id],
                     r = d.R,
                     c = d.C,
@@ -2375,7 +2375,7 @@ let B=a.EleBody;
 			})
 		},
 		PrivateBirth:function(a){
-			var b=NewEle("oAttack_" + a.id,"div","left:"+(a.AttackedLX-20)+"px;top:"+(a.pixelTop-20)+"px;position:absolute;width:97px;height:87px;z-index:15",0,EDPZ);
+			var b=NewEle("oAttack_" + a.id,"div","left:"+(a.AttackedLX-20)+"px;top:"+(a.pixelTop-20)+"px;position:absolute;width:97px;height:87px;z-index:400",0,EDPZ);
 			b.onclick=function(){
 				a.changeZ=(a.changeZ?0:1);
 				$(a.id).style.transform =(a.changeZ?'rotateX(180deg)':'rotateX(0deg)');
@@ -3346,7 +3346,7 @@ NormalAttack2: function() {
         setCrater: function(f, b, d, e, c) {
             var a;
 			oGd.$Crater[b+"_"+d] = 3;
-			if($(f)){
+			if(!$(f)){
             switch (oGd.$LF[b]) {
                 case 1:
                     a = NewEle(f, "div", "position:absolute;z-index:" + (3 * b - 1) + ";overflow:hidden;background:url(images/Plants/DoomShroom/crater1" + oS.DKind + ".png) no-repeat;width:90px;height:61px;left:" + (e || (GetX(d) - 45)) + "px;top:" + (c || (GetY(b) - 30)) + "px", 0, EDPZ);
@@ -3355,7 +3355,7 @@ NormalAttack2: function() {
                     a = NewEle(f, "div", "position:absolute;z-index:" + (3 * b - 1) + ";overflow:hidden;background:url(images/Plants/DoomShroom/crater2" + oS.DKind + ".png) no-repeat;width:85px;height:53px;left:" + (e || (GetX(d) - 42)) + "px;top:" + (c || (GetY(b) - 26)) + "px", 0, EDPZ);
                     break;
                 default:
-            }
+			}
             oSym.addTask(6000,
                 function(g,b,d) {
                     var h = b + "_" + d;
@@ -3388,7 +3388,7 @@ NormalAttack2: function() {
         NormalGif: 1,
         PicArr: ["images/Card/Plants/TangleKlep.png", "images/Plants/TangleKlep/0.gif", "images/Plants/TangleKlep/Float.gif", "images/Plants/TangleKlep/Grab.png", "images/interface/splash.png"],
         Tooltip: "可以将一定范围僵尸全部拉入水底的水生植物",
-        Produce: '缠绕水草是一种可以把接近他的范围内僵尸拉进水中的水生植物。<br>精英形态：无限拉僵尸下水，但8秒后自动死亡<p>伤害：<font color="#FF0000">极高</font><br>用法：<font color="#FF0000">单独使用，接触后生效</font><br>特点：<font color="#FF0000">必须种在水中</font></p>“我是完全隐形的，”缠绕水草自己想，“我就藏在水面下，没人会看到我。”他的朋友告诉他，他们可以清楚地看到他。不过，缠绕水草似乎不想改变自己的看法。',
+        Produce: '缠绕水草是一种可以把接近他的范围内僵尸拉进水中的水生植物。<br>精英形态：无限拉僵尸下水，但5秒后自动死亡<p>伤害：<font color="#FF0000">极高</font><br>用法：<font color="#FF0000">单独使用，接触后生效</font><br>特点：<font color="#FF0000">必须种在水中</font></p>“我是完全隐形的，”缠绕水草自己想，“我就藏在水面下，没人会看到我。”他的朋友告诉他，他们可以清楚地看到他。不过，缠绕水草似乎不想改变自己的看法。',
         CanGrow: function(c, b, d) {
             var a = b + "_" + d,
                 ArP = oS.ArP;
@@ -3415,7 +3415,7 @@ NormalAttack2: function() {
         },
 		jinyinAct:function(a){
 			$(a.id).style.opacity=0.5;
-			oSym.addTask(800,function(a){
+			oSym.addTask(500,function(a){
 				$P[a.id]&&a.Die()
 			},[a])
 		},
@@ -3423,11 +3423,13 @@ NormalAttack2: function() {
             var c = this;
             b == 3 ? (c.HP -= a) < 1 && c.Die() : (c.canTrigger = 0, c.NormalAttack(c, d))
         },
+		TarZ:false,
         TriggerCheck: function(b, a) {
-            !this.FreeFreezeTime&&b.AttackedLX < GetX(9) && b.Altitude < 3 && b.beAttacked && (this.NormalAttack(this, b))
+            !this.FreeFreezeTime&&b.AttackedLX < GetX(9) && b.Altitude < 3 && b.beAttacked && (this.NormalAttack(this, b,this.TarZ))
         },
-        NormalAttack: function(a, b) {
+        NormalAttack: function(a, b,c) {
             a.getHurt = function() {};
+			a.TarZ=true;
             b.getHurt = function() {};
             b.beAttacked = 0;
             b.isAttacking = 1;
@@ -3465,9 +3467,9 @@ NormalAttack2: function() {
                         ], 0,
                         function(i, j) {
                             ClearChild($(i));
-							g.jinyin?g.canTrigger=1:$P[g.id]&&g.Die()
                         });
                     h.DisappearDie();
+					c&&!g.jinyin&&$P[g.id]&&g.Die()
                 },
                 [a, b])
         }
