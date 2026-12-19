@@ -1,7 +1,6 @@
 oPoleVaultingZombie=oPoleVaultingZombie_5;
 oNewspaperZombie=oNewspaperZombie_5;
 oPogoZombie=oPogoZombie_5;
-oGargantuar=oGargantuar_5;
 oS.Init({
 	PName: [oPeashooter, oSunFlower, oCherryBomb, oWallNut, oPotatoMine, oSnowPea, oChomper, oRepeater, oPuffShroom, oSunShroom, oFumeShroom, oGraveBuster, oScaredyShroom, oIceShroom, oDoomShroom, oLilyPad, oSquash, oThreepeater, oTangleKelp, oJalapeno, oSpikeweed, oTorchwood, oTallNut, oSeaShroom, oPlantern, oCactus, oBlover, oSplitPea, oStarfruit,oPumpkinHead,oGarlic,oUmbrellaLeaf,oCoffeeBean,oCabbage,oMelonPult],
 	ZName: [oZombie, oZombie2, oZombie3, oImp,oGargantuar,oConeheadZombie,oNewspaperZombie,oPoleVaultingZombie,oPeaZombie,oPogoZombie],
