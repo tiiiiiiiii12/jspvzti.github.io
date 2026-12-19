@@ -11,7 +11,7 @@ var oGargantuar_5 = InheritO(oZombie, {
   Speed:2,
   OSpeed:2,
   throwImpnum: 2,
-  Lvl: 8,
+  Lvl: 9,
   HitAttack:1000,
   hasthrew: 0,
   AudioArr: ["ImpToLand", "GargantuarDie", "zaji"],
@@ -22,24 +22,41 @@ var oGargantuar_5 = InheritO(oZombie, {
   beAttackedPointL: 154,
   beAttackedPointR: 285,
   ImplessAttackGif: 10,
-  HP: 3600,
+  HP: 3000,
   WalkToLadder: function() {}, //不走梯子
   height: 300,
   BreakPoint: 1,
   NormalDie: function() {
-    var c = this;
-	if(!c.isDie){
-    c.PrivateDie(c);
+    var a = this;
+	if(!a.isDie){
+oSym.addTask(300,function(a){
+	PlayAudio("gargantuar_thump");
+	let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 120 : a.ZX, a.PZ ? a.ZX : a.ZX + 120, a.R),
+        Tz = A.length;
+        for (let i = Math.max(GetC(a.ZX) - 1,1);i <= Math.min(9,GetC(a.ZX)); i++) {
+          for (let l = 0; l <= 3; l++) {
+            let m = oGd.$[a.R + "_" + i + "_" + l];
+            a.PZ && m && (m.getHurt(a, 3, 1000))
+          }
+        }
+        while (Tz--) {
+          (t = A[Tz]) && (t.Altitude == 1) && (t.getHit1(t, 1000*a.level, 0))
+        }
+},[a]);
+    a.PrivateDie(a);
     PlayAudio("GargantuarDie");
-    c.EleBody.src = c.PicArr[c.DieGif];
-    oSym.addTask(400, ClearChild, [c.Ele]);
-    c.HP = 0;
-    delete $Z[c.id];
-    c.PZ && oP.MonPrgs()
+    a.EleBody.src = a.PicArr[a.DieGif];
+    oSym.addTask(380, ClearChild, [a.Ele]);
+    a.HP = 0;
+    delete $Z[a.id];
+    a.PZ && oP.MonPrgs()
 	}
   },
   GoingDie: function() {
     this.NormalDie()
+  },
+  ExplosionDie:function(){
+	  this.CrushDie(this);
   },
   AttackZombie: function(d, c) {
     PlayAudio("zaji");
@@ -265,11 +282,11 @@ var oGargantuar_5 = InheritO(oZombie, {
         },
         [g.id, g.PicArr[[g.NormalGif = g.jinyin&&g.num<50?12:g.ImplessWalkGif, g.AttackGif = g.num<50?13:g.ImplessAttackGif][g.isAttacking]]])
   },
-  SunNum: 325,
+  SunNum: 375,
   EName: "oGargantuar_5",
   CName: "伽刚特尔",
   BodyType:2,
-  Produce: '非常强力的僵尸<br>韧性：<font color="#FF0000">极高(3000)</font><br>特点：<font color="#FF0000">半血丢小鬼，砸击植物，免疫击退</font><br>精英形态一：<font color="#FF0000">背上标靶存在时不断空投僵尸，扔小鬼时空投五个僵尸</font><br>精英形态二：<font color="#FF0000">每隔一段时间跳到随机位置，丢小鬼后会加速</font><br>伽刚特尔自带的气场，是任何僵尸都无法比拟的，他是僵尸世界公认的偶像，是最成功之僵。只是他出道十几年以来一直有个老大难的问题：他还是没有女朋友！'
+  Produce: '非常强力的僵尸<br>韧性：<font color="#FF0000">极高(3000)</font><br>特点：<font color="#FF0000">半血丢小鬼，砸击植物，免疫击退，倒地时压死身下植物</font><br>精英形态一：<font color="#FF0000">丢小鬼前每隔一段时间空投一只僵尸，扔小鬼时空投五个僵尸</font><br>精英形态二：<font color="#FF0000">每隔一段时间跳到随机位置，丢小鬼后会加速</font><br>这个僵尸很神秘，什么都没有写'
 }),
 	oNewspaperZombie_5 = InheritO(OrnIIZombies, {
         EName: "oNewspaperZombie_5",
