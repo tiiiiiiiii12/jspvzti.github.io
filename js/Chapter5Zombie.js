@@ -434,7 +434,7 @@ var oGargantuar_5 = InheritO(oZombie, {
 		a.Speed=a.OSpeed=4;
     var z = a.Ele;
     z.SquashHeadId = "Squash" + Math.random();
-    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-50px;", 0);
+    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-100px;", 0);
     z.appendChild(squash);
   a.PrivateAct=function(a) {
     let z = a.Ele;
