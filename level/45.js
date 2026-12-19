@@ -2,6 +2,7 @@ oCatapultZombie=oCatapultZombie_5;
 oPoleVaultingZombie=oPoleVaultingZombie_5;
 oNewspaperZombie=oNewspaperZombie_5;
 oPogoZombie=oPogoZombie_5;
+oGargantuar=oGargantuar_5;
 oS.Init({
   PName:[oHypnoShroom,oSquash,oHypnoShroom],
   ZName:[oZombie,oZombie2,oZombie3,oConeheadZombie,oScreenDoorZombie,oFootballZombie,oTallNutZombie,oGargantuar,oNewspaperZombie,oCatapultZombie],
