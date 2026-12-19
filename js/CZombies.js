@@ -1930,13 +1930,13 @@ if(!a.beAttacked)return;
         beAttackedPointR: 130,
         LostPaperSpeed: 7.2,
 		ZKind:-2,
-			PrivateBirth:function(a){
+	PrivateBirth:function(a){
 		if(Math.random()*100<15){
 		a.Speed=a.OSpeed=4;
 		a.OrnHP*=3;
     var z = a.Ele;
     z.SquashHeadId = "Squash" + Math.random();
-    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-50px;", 0);
+    let squash = NewImg(z.SquashHeadId, "images/Plants/Squash/Squash.gif", "position:absolute;left:30px;top:-95px;", 0);
     z.appendChild(squash);
   a.PrivateAct=function(a) {
     let z = a.Ele;
