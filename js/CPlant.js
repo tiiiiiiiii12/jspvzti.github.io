@@ -1615,7 +1615,7 @@ NormalAttack:function(a){
                 (a = c[f]).Altitude < 2 && a.getThump(1400)
             }
         for(i=g.C;i<=9;i++){
-            !oGd.$[g.R+"_"+i+"_1"]&&g.CanGrow(oGd.$[g.R+"_"+i],g.R,i)&&g.jinyin&&num++<maxnum&&(CustomSpecial(oPotatoMine,g.R,i).jinyin=0);
+            !oGd.$[g.R+"_"+i+"_1"]&&g.CanGrow(oGd.$,g.R,i)&&g.jinyin&&num++<maxnum&&(CustomSpecial(oPotatoMine,g.R,i).jinyin=0);
         }
             g.Die(1);
             PlayAudio("potato_mine");
