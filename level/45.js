@@ -12,6 +12,7 @@ oS.Init({
   DKind:0,
   LevelName:"5-5:以牙还牙",
   LvlEName:45,
+  StartGameMusic:"rebeatedupnight",
   LargeWaveFlag:{
     10: $("imgFlag4"),
 		20: $("imgFlag3"),
@@ -42,7 +43,7 @@ oS.Init({
                 PixelTop:600
               };
               NewImg(f,d.PicArr[d.CardGif],"top:600px;width:100px;height:120px;cursor:pointer;clip:rect(auto,auto,60px,auto)",$("dCardList"),{
-                onmouseover:function(){
+                onmouseover:function(g){
                   ViewPlantTitle(GetChoseCard(f),g)
                 },
                 onmouseout:function(){
