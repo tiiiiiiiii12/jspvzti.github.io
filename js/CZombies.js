@@ -1651,6 +1651,7 @@ if(!a.beAttacked)return;
   jinyinAct: function(a) {
     a.num = a.Privatenum||Math.random() * 100;
     if (a.num >= 50) {
+	  a.HP*=1.5;
 	  a.EleBody.style.filter = "contrast(1.8)";
       a.getFreeze = function() {};
 	  a.PrivateAct=function(a){
@@ -1944,10 +1945,14 @@ if(!a.beAttacked)return;
     if (!a.Ornaments) {
       return s&&ClearChild(s)
     }
+      (a.WalkDirection == a.check) && (a.Ornaments && SetStyle(s, {
+            left: a.WalkDirection ? "50px" : "30px"
+          }),
+    a.check = a.WalkDirection ? 0 : 1);
     for (let i = 3; i >= 0; i--) {
       let p = oGd.$[a.R + "_" + GetC(a.ZX) + "_" + i];
       Z = oZ[a.PZ ? "getHZ1" : "getZ0"](a.ZX, a.R);
-      if (a.canWalk(a,a.id)&&(p && p.canEat && a.PZ) || (Z && Z.beAttacked&&Z.Altitude==1)) {
+      if (a.beAttacked&&a.canWalk(a,a.id)&&(p && p.canEat && a.PZ) || (Z && Z.beAttacked&&Z.Altitude==1)) {
         a.canHit = true;
       }
     }
@@ -1969,12 +1974,12 @@ if(!a.beAttacked)return;
       let g = oZ[a.PZ ? "getArHZ" : "getArZ"](a.ZX - 60, a.ZX + 60, a.R),
         h = g.length;
       while (h--) {
-        $Z[a.id] && g[h].getHit0(g[h], 1850, 0)
+        $Z[a.id] && g[h].getHit0(g[h], 1800, 0)
       }
       PlayAudio("gargantuar_thump");
       for (let i = 3; i >= 0; i--) {
         let p = oGd.$[a.R + "_" + GetC(a.ZX) + "_" + i];
-        p && $Z[a.id] && p.getHurt(a, 3, 1850);
+        p && $Z[a.id] && p.getHurt(a, 3, 1800);
       }
       oSym.addTask(20, ClearChild, [s,$(a.Ele.FumeDoor)]);
     }, [a, s, Z]);
@@ -2204,7 +2209,7 @@ let A = oZ["getAr" + (a.PZ ? "HZ" : "Z")](a.PZ ? a.ZX - 200 : a.ZX, a.PZ ? a.ZX 
         for (let i = Math.max(GetC(a.ZX) - 2,1);i <= Math.min(9,GetC(a.ZX)); i++) {
           for (let l = 0; l <= 3; l++) {
             let m = oGd.$[a.R + "_" + i + "_" + l];
-	   i==(GetC(a.ZX)-1)&&m&&(a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif]);
+	        a.beAttacked&&i==(GetC(a.ZX)-1)&&m&&(a.Speed=a.OSpeed=0,a.EleBody.src=a.PicArr[a.StandGif]);
             a.PZ && m && (m.getHurt(a, 3, 25*a.level))
           }
         }
@@ -4186,13 +4191,14 @@ oDiggerZombie = InheritO(OrnNoneZombies, {
     ];
   })(),
 WaitTime:400,
+MinZX:400,
   GoingDieHead: function() {},
-  AudioArr: ["dirt_rise","wakeup"],  
+  AudioArr: ["dirt_rise","wakeup"], 
 jinyinAct: function(a) {
 	a.num = a.Privatenum||Math.random() * 100;
 	if(a.num>=50){
 	a.JudgeAttack_Dig=function(){};
-	a.SetZ=function(a,z){
+		a.SetZ=function(a,z){
 		a.pushZ = z;
 		PlayAudio("dirt_rise");																	 
 		z.Altitude = 4;
@@ -4206,12 +4212,17 @@ jinyinAct: function(a) {
 		  PlayAudio("wakeup"),
           a.pushZ.FreeSetbodyTime = 0, a.AppearDownZ(a.pushZ));
 		a.pushZ = null
-	}
+	};
 	a.EleBody.style.filter = 'grayscale(500%)';
     a.Act = function(a) {
       var z = oZ.getZ0(a.ZX, a.R);
-      (a.pushZ || (z &&z.Lvl<4&&z.Altitude==1&&z.EName != a.EName)) && (!a.pushZ ? a.ZX >= 470 && a.SetZ(a,z) : (
-        a.ZX >= 450 && a.pushZ && a.pushZ.HP ? (a.canWalk(a,a.id)&&!a.isAttacking&&a.pushZ.getr(a.pushZ, -a.Speed, 1)) : a.PutZ(a)))
+      (a.pushZ || (z &&z.Lvl<4&&z.Altitude==1&&z.EName != a.EName)) && (!a.pushZ ? a.ZX >= a.MinZX+20 && a.SetZ(a,z) : (
+        a.ZX >= a.MinZX && a.pushZ && a.pushZ.HP ? (a.canWalk(a,a.id)&&!a.isAttacking&&a.pushZ.getr(a.pushZ, -a.Speed, 1)) : a.PutZ(a)))
+	};
+	a.PrivateAct = function(a) {
+      var z = oZ.getHZ1(a.ZX, a.R);
+      (a.pushZ || (z &&z.Lvl<4&&z.Altitude==1&&z.EName != a.EName)) && (!a.pushZ ? a.ZX <= oS.W-(a.MinZX+20) && a.SetZ(a,z) : (
+        a.ZX <= oS.W-(a.MinZX+20) && a.pushZ && a.pushZ.HP ? (a.canWalk(a,a.id)&&!a.isAttacking&&a.pushZ.getr(a.pushZ, a.Speed, 1)) : a.PutZ(a)))
 	}
 	}else{
 		a.RiseC=Math.floor(Math.random()*5+2);
@@ -4326,8 +4337,7 @@ jinyinAct: function(a) {
   },
   LostPaperSpeed:1.6,
   PrivateAct:function(f){ 
-	if (f.jinyin&& f.num<50 && f.Altitude == 0 && f.AttackedRX < GetX(f.RiseC) - 40) return f.Go_Up(f, 1),1;
-    if (f.Altitude == 0 && f.AttackedRX < GetX(1) - 40) return f.Go_Up(f, 1)
+	if (f.jinyin&& f.num<50 && f.Altitude == 0 && f.AttackedRX > GetX(oS.R-f.RiseC) - 40) return f.Go_Up(f, 1),1;
   },
   ChkActs: function(f, d, g, c) {
     // 到了左边自己钻出来
