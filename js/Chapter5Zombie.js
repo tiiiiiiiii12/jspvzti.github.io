@@ -459,10 +459,14 @@ oSym.addTask(300,function(a){
     if (!a.Ornaments) {
       return s&&ClearChild(s)
     }
+	(a.WalkDirection == a.check) && (a.Ornaments && SetStyle(s, {
+            left: a.WalkDirection ? "50px" : "30px"
+    }),
+    a.check = a.WalkDirection ? 0 : 1);
     for (let i = 3; i >= 0; i--) {
       let p = oGd.$[a.R + "_" + GetC(a.ZX) + "_" + i];
       Z = oZ[a.PZ ? "getHZ1" : "getZ0"](a.ZX, a.R);
-      if (a.canWalk(a,a.id)&&(p && p.canEat && a.PZ) || (Z && Z.beAttacked&&Z.Altitude==1)) {
+      if (a.beAttacked&&a.canWalk(a,a.id)&&(p && p.canEat && a.PZ) || (Z && Z.beAttacked&&Z.Altitude==1)) {
         a.canHit = true;
       }
     }
@@ -484,12 +488,12 @@ oSym.addTask(300,function(a){
       let g = oZ[a.PZ ? "getArHZ" : "getArZ"](a.ZX - 60, a.ZX + 60, a.R),
         h = g.length;
       while (h--) {
-        $Z[a.id] && g[h].getHit0(g[h], 1850, 0)
+        $Z[a.id] && g[h].getHit0(g[h], 1800, 0)
       }
       PlayAudio("gargantuar_thump");
       for (let i = 3; i >= 0; i--) {
         let p = oGd.$[a.R + "_" + GetC(a.ZX) + "_" + i];
-        p && $Z[a.id] && p.getHurt(a, 3, 1850);
+        p && $Z[a.id] && p.getHurt(a, 3, 1800);
       }
       oSym.addTask(20, ClearChild, [s,$(a.Ele.FumeDoor)]);
     }, [a, s, Z]);
