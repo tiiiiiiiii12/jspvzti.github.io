@@ -460,7 +460,7 @@ oSym.addTask(300,function(a){
       return s&&ClearChild(s)
     }
 	(a.WalkDirection == a.check) && (a.Ornaments && SetStyle(s, {
-            left: a.WalkDirection ? "50px" : "30px"
+            left: a.WalkDirection ? "80px" : "30px"
     }),
     a.check = a.WalkDirection ? 0 : 1);
     for (let i = 3; i >= 0; i--) {
